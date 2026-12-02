@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics — Wave Motion Interactive Revision Hub (2012–2026)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .kw {
+      color: #dc2626;
+      font-weight: 700;
+      background: rgba(220, 38, 38, 0.08);
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid #1e293b;
+      padding: 0.7rem 1.25rem;
+    }
+    .header-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #3b82f6, #14b8a6);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+    }
+    .top-nav {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #334155;
+    }
+    .lang-btn {
+      background: #dc2626;
+      border: 1px solid #f87171;
+      color: #fff;
+      font-size: 0.84rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .lang-btn:hover { background: #b91c1c; }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 0 1.15rem;
+      color: #e2e8f0;
+      max-width: 860px;
+      font-size: 0.96rem;
+    }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.36rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 4.5rem;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-header h2 { margin: 0; font-size: 1.42rem; color: #0f172a; }
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 0.65rem; font-size: 1.1rem; color: #1e293b; }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 0.8rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.8rem 0;
+      font-size: 0.91rem;
+    }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-light); }
+    .callout.tip { border-left-color: var(--accent); background: var(--accent-light); }
+    .callout strong { display: block; margin-bottom: 0.2rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; color: #1e293b; }
+
+    .sim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .sim-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.48rem 0.82rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .sim-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sim-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .sim-pane { display: none; }
+    .sim-pane.active { display: block; }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+    .canvas-box {
+      background: #0f172a;
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      border: 1px solid #1e293b;
+    }
+    canvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      border-radius: 8px;
+      background: #0b1120;
+    }
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+    }
+    .control-group { margin-bottom: 0.85rem; }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+    .btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.42rem 0.78rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #e2e8f0; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.primary:hover { background: #1e40af; }
+    .btn.active-btn { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      background: var(--surface-alt);
+      padding: 0.65rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .readout-item span { display: block; color: var(--muted); font-size: 0.75rem; }
+    .readout-item strong { color: #0f172a; font-size: 0.9rem; }
+
+    .concept-quiz {
+      margin-top: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-block {
+      padding: 0.85rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .q-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .q-title { font-weight: 600; font-size: 0.94rem; margin-bottom: 0.55rem; }
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+    .mc-opt {
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      transition: all 0.15s;
+    }
+    .mc-opt:hover { border-color: var(--primary); }
+    .mc-opt.correct { background: var(--success-light); border-color: var(--success); color: #14532d; font-weight: 600; }
+    .mc-opt.wrong { background: var(--danger-light); border-color: var(--danger); color: #7f1d1d; }
+
+    .hint-box, .exp-box {
+      display: none;
+      margin-top: 0.55rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .hint-box { background: var(--warn-light); border: 1px solid #fde68a; color: #78350f; }
+    .exp-box { background: var(--primary-light); border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .hint-box.open, .exp-box.open { display: block; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+      align-items: center;
+    }
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-pill:hover { border-color: var(--primary); }
+    .filter-pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .problem-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: #334155;
+    }
+    .badge.lvl1 { background: #dcfce7; color: #166534; }
+    .badge.lvl2 { background: #fef3c7; color: #92400e; }
+    .badge.lvl3 { background: #fee2e2; color: #991b1b; }
+    .badge.paper { background: #dbeafe; color: #1e40af; }
+
+    .svg-diagram {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem;
+      margin: 0.65rem 0;
+      max-width: 520px;
+    }
+    .svg-diagram svg { width: 100%; height: auto; display: block; }
+
+    .mark-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      font-family: monospace;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">HKDSE PHYSICS</span>
+      <span id="brandTitle">Wave Motion Revision Hub</span>
+    </div>
+    <nav class="top-nav" id="topNav">
+      <button type="button" class="nav-btn active" data-scroll="notes" id="navNotes">1. Core Notes</button>
+      <button type="button" class="nav-btn" data-scroll="formulas" id="navFormulas">2. Formula Sheet</button>
+      <button type="button" class="nav-btn" data-scroll="labs" id="navLabs">3. 9 Interactive Labs</button>
+      <button type="button" class="nav-btn" data-scroll="examples" id="navExamples">4. Graded Examples</button>
+      <button type="button" class="nav-btn" data-scroll="pastpapers" id="navPastPapers">5. 2012–2026 Past Papers</button>
+      <button type="button" class="lang-btn" id="langToggle">中 / Eng</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1 id="heroTitle">HKDSE Physics: Wave Motion &amp; Phenomena (2012–2026)</h1>
+    <p id="heroSub">Bilingual interactive revision hub covering progressive &amp; stationary waves, reflection, refraction &amp; TIR, interference, diffraction, double slits &amp; gratings, EM waves &amp; polarization, and sonar acoustics—with <span class="kw" style="background:#fff;">red exam keywords</span> and 30 past paper selections (2012–2026).</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+
+  <section id="notes">
+    <div class="section-header">
+      <h2 id="sec1Title">1. Structured HKDSE Revision Notes</h2>
+      <span class="section-tag" id="sec1Tag">Compulsory Topic III: Wave Motion</span>
+    </div>
+    <div class="grid-2" id="notesGrid"></div>
+  </section>
+
+  <section id="formulas">
+    <div class="section-header">
+      <h2 id="sec2Title">2. HKDSE Essential Wave Equations</h2>
+      <span class="section-tag" id="sec2Tag">Data &amp; Formulae Reference</span>
+    </div>
+    <div class="card table-wrap" id="formulaTableWrap"></div>
+  </section>
+
+  <section id="labs">
+    <div class="section-header">
+      <h2 id="sec3Title">3. Interactive Physics Lab (9 Simulators + 27 Concept Quizzes)</h2>
+      <span class="section-tag" id="sec3Tag">Hands-On Exploration &amp; Self-Check</span>
+    </div>
+
+    <div class="sim-tabs" id="simTabs">
+      <button type="button" class="sim-tab active" data-target="sim_nature" id="tab0">1. Nature of Waves</button>
+      <button type="button" class="sim-tab" data-target="sim_stat" id="tab1">2. Stationary Wave</button>
+      <button type="button" class="sim-tab" data-target="sim_refl" id="tab2">3. Reflection</button>
+      <button type="button" class="sim-tab" data-target="sim_refr" id="tab3">4. Refraction &amp; TIR</button>
+      <button type="button" class="sim-tab" data-target="sim_inter" id="tab4">5. Interference</button>
+      <button type="button" class="sim-tab" data-target="sim_diff" id="tab5">6. Diffraction</button>
+      <button type="button" class="sim-tab" data-target="sim_slit" id="tab6">7. Two Slits &amp; Grating</button>
+      <button type="button" class="sim-tab" data-target="sim_em" id="tab7">8. EM Waves &amp; Polarization</button>
+      <button type="button" class="sim-tab" data-target="sim_echo" id="tab8">9. Echo &amp; Sonar</button>
+    </div>
+
+    <!-- SIM 1: NATURE OF WAVES -->
+    <div class="sim-pane active" id="sim_nature">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_nature"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s1_title">Lab 1: Progressive Wave &amp; Particle Motion</h3>
+          <div class="btn-row" style="margin-bottom:0.75rem;">
+            <button type="button" class="btn active-btn" id="nat_trans">Transverse</button>
+            <button type="button" class="btn" id="nat_long">Longitudinal (C/R)</button>
+            <button type="button" class="btn primary" id="nat_pause">Pause / Next-Instant</button>
+          </div>
+          <div class="control-group">
+            <label><span id="s1_l1">Wavelength $\lambda$</span>: <span id="nat_lam_v">4.0 m</span></label>
+            <input type="range" id="nat_lam" min="2" max="8" step="0.5" value="4">
+          </div>
+          <div class="control-group">
+            <label><span id="s1_l2">Frequency $f$</span>: <span id="nat_f_v">1.0 Hz</span></label>
+            <input type="range" id="nat_f" min="0.4" max="2.5" step="0.1" value="1.0">
+          </div>
+          <div class="control-group">
+            <label><span id="s1_l3">Amplitude $A$</span>: <span id="nat_a_v">1.0 m</span></label>
+            <input type="range" id="nat_a" min="0.4" max="1.6" step="0.1" value="1.0">
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s1_r1">Wave Speed $v = f\lambda$</span><strong id="nat_v_out">4.0 m/s</strong></div>
+            <div class="readout-item"><span id="s1_r2">Period $T = 1/f$</span><strong id="nat_t_out">1.00 s</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="0"></div>
+    </div>
+
+    <!-- SIM 2: STATIONARY WAVE -->
+    <div class="sim-pane" id="sim_stat">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_stat"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s2_title">Lab 2: Stationary Wave Harmonics ($L = 1.20\text{ m}$)</h3>
+          <div class="control-group">
+            <label><span id="s2_l1">Harmonic Number $n$</span>: <span id="stat_n_v">2</span></label>
+            <input type="range" id="stat_n" min="1" max="6" step="1" value="2">
+          </div>
+          <div class="control-group">
+            <label><span id="s2_l2">Wave Speed $v$</span>: <span id="stat_v_v">60 m/s</span></label>
+            <input type="range" id="stat_v" min="20" max="120" step="10" value="60">
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn active-btn" id="stat_comp">Toggle Component Waves</button>
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s2_r1">Wavelength $\lambda = 2L/n$</span><strong id="stat_lam_out">1.20 m</strong></div>
+            <div class="readout-item"><span id="s2_r2">Frequency $f_n = nv/2L$</span><strong id="stat_f_out">50.0 Hz</strong></div>
+            <div class="readout-item"><span id="s2_r3">Nodes / Antinodes</span><strong id="stat_na_out">3 N, 2 A</strong></div>
+            <div class="readout-item"><span id="s2_r4">Node Spacing $N\text{–}N$</span><strong id="stat_nn_out">0.60 m</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="1"></div>
+    </div>
+
+    <!-- SIM 3: REFLECTION -->
+    <div class="sim-pane" id="sim_refl">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_refl"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s3_title">Lab 3: Pulse Reflection (Fixed vs. Free End)</h3>
+          <div class="btn-row" style="margin-bottom:0.75rem;">
+            <button type="button" class="btn active-btn" id="refl_fixed">Fixed End ($\pi$ Shift)</button>
+            <button type="button" class="btn" id="refl_free">Free End ($0$ Shift)</button>
+          </div>
+          <div class="control-group">
+            <label><span id="s3_l1">Pulse Time $t$</span>: <span id="refl_t_v">2.2 s</span></label>
+            <input type="range" id="refl_t" min="0" max="6" step="0.05" value="2.2">
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="refl_play">Play / Pause</button>
+            <button type="button" class="btn" id="refl_reset">Reset</button>
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s3_r1">Boundary Condition</span><strong id="refl_bc_out">Fixed ($s = 0$)</strong></div>
+            <div class="readout-item"><span id="s3_r2">Phase Change</span><strong id="refl_ph_out">$\pi$ rad (Inverted)</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="2"></div>
+    </div>
+
+    <!-- SIM 4: REFRACTION & TIR -->
+    <div class="sim-pane" id="sim_refr">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_refr"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s4_title">Lab 4: Refraction &amp; Total Internal Reflection</h3>
+          <div class="control-group">
+            <label><span id="s4_l1">Incident Angle $\theta_1$</span>: <span id="refr_ang_v">40°</span></label>
+            <input type="range" id="refr_ang" min="0" max="85" step="1" value="40">
+          </div>
+          <div class="control-group">
+            <label><span id="s4_l2">Medium 1 Index $n_1$</span>: <span id="refr_n1_v">1.50</span></label>
+            <input type="range" id="refr_n1" min="1.00" max="2.40" step="0.05" value="1.50">
+          </div>
+          <div class="control-group">
+            <label><span id="s4_l3">Medium 2 Index $n_2$</span>: <span id="refr_n2_v">1.00</span></label>
+            <input type="range" id="refr_n2" min="1.00" max="2.40" step="0.05" value="1.00">
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s4_r1">Refracted Angle $\theta_2$</span><strong id="refr_t2_out">74.6°</strong></div>
+            <div class="readout-item"><span id="s4_r2">Critical Angle $\theta_c$</span><strong id="refr_tc_out">41.8°</strong></div>
+            <div class="readout-item"><span id="s4_r3">Speed Ratio $v_2/v_1$</span><strong id="refr_vr_out">1.50</strong></div>
+            <div class="readout-item"><span id="s4_r4">Regime</span><strong id="refr_reg_out">Refraction</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="3"></div>
+    </div>
+
+    <!-- SIM 5: INTERFERENCE -->
+    <div class="sim-pane" id="sim_inter">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_inter"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s5_title">Lab 5: Two-Source Ripple Tank Interference</h3>
+          <div class="btn-row" style="margin-bottom:0.75rem;">
+            <button type="button" class="btn active-btn" id="int_in">In-Phase Sources</button>
+            <button type="button" class="btn" id="int_anti">Anti-Phase Sources</button>
+          </div>
+          <div class="control-group">
+            <label><span id="s5_l1">Source Separation $d$</span>: <span id="int_d_v">12.0 cm</span></label>
+            <input type="range" id="int_d" min="6" max="20" step="1" value="12">
+          </div>
+          <div class="control-group">
+            <label><span id="s5_l2">Wavelength $\lambda$</span>: <span id="int_l_v">3.0 cm</span></label>
+            <input type="range" id="int_l" min="2.0" max="5.0" step="0.5" value="3.0">
+          </div>
+          <div class="control-group">
+            <label><span id="s5_l3">Probe Angle $\theta$</span>: <span id="int_p_v">14.5°</span></label>
+            <input type="range" id="int_p" min="-45" max="45" step="0.5" value="14.5">
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s5_r1">Path Difference $\Delta$</span><strong id="int_pd_out">1.00 $\lambda$</strong></div>
+            <div class="readout-item"><span id="s5_r2">Interference Type</span><strong id="int_res_out">Constructive</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="4"></div>
+    </div>
+
+    <!-- SIM 6: DIFFRACTION -->
+    <div class="sim-pane" id="sim_diff">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_diff"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s6_title">Lab 6: Wave Diffraction Through a Slit</h3>
+          <div class="control-group">
+            <label><span id="s6_l1">Gap Width $w$</span>: <span id="diff_w_v">3.0 cm</span></label>
+            <input type="range" id="diff_w" min="1.0" max="9.0" step="0.5" value="3.0">
+          </div>
+          <div class="control-group">
+            <label><span id="s6_l2">Wavelength $\lambda$</span>: <span id="diff_l_v">2.5 cm</span></label>
+            <input type="range" id="diff_l" min="1.0" max="4.0" step="0.5" value="2.5">
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s6_r1">Ratio $w / \lambda$</span><strong id="diff_rat_out">1.20</strong></div>
+            <div class="readout-item"><span id="s6_r2">Diffraction Degree</span><strong id="diff_deg_out">Strong</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="5"></div>
+    </div>
+
+    <!-- SIM 7: TWO SLITS & GRATING -->
+    <div class="sim-pane" id="sim_slit">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_slit"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s7_title">Lab 7: Double Slit &amp; Diffraction Grating Screen</h3>
+          <div class="btn-row" style="margin-bottom:0.75rem;">
+            <button type="button" class="btn active-btn" id="slit_double">Young's Double Slit</button>
+            <button type="button" class="btn" id="slit_grat">Diffraction Grating</button>
+          </div>
+          <div class="control-group">
+            <label><span id="s7_l1">Wavelength $\lambda$</span>: <span id="slit_l_v">650 nm</span></label>
+            <input type="range" id="slit_l" min="400" max="700" step="10" value="650">
+          </div>
+          <div class="control-group">
+            <label><span id="s7_l2">Slit Separation $a$</span>: <span id="slit_a_v">0.25 mm</span></label>
+            <input type="range" id="slit_a" min="0.10" max="0.50" step="0.05" value="0.25">
+          </div>
+          <div class="control-group">
+            <label><span id="s7_l3">Screen Distance $D$</span>: <span id="slit_d_v">1.50 m</span></label>
+            <input type="range" id="slit_d" min="0.80" max="2.50" step="0.10" value="1.50">
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s7_r1">Fringe Spacing / $\theta_1$</span><strong id="slit_dy_out">3.90 mm</strong></div>
+            <div class="readout-item"><span id="s7_r2">Max Order $n_{\max}$</span><strong id="slit_nm_out">3</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="6"></div>
+    </div>
+
+    <!-- SIM 8: EM WAVES & POLARIZATION -->
+    <div class="sim-pane" id="sim_em">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_em"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s8_title">Lab 8: EM Spectrum &amp; Malus's Law Polarizer</h3>
+          <div class="control-group">
+            <label><span id="s8_l1">EM Band ($\log_{10} f$)</span>: <span id="em_f_v">14.5</span></label>
+            <input type="range" id="em_f" min="7" max="19" step="0.5" value="14.5">
+          </div>
+          <div class="control-group">
+            <label><span id="s8_l2">Analyzer Angle $\theta$</span>: <span id="em_ang_v">30°</span></label>
+            <input type="range" id="em_ang" min="0" max="180" step="5" value="30">
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s8_r1">Transmitted $I / I_0$</span><strong id="em_i_out">0.375</strong></div>
+            <div class="readout-item"><span id="s8_r2">Vacuum Speed $c$</span><strong>$3.00 \times 10^8\text{ m/s}$</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="7"></div>
+    </div>
+
+    <!-- SIM 9: ECHO & SONAR -->
+    <div class="sim-pane" id="sim_echo">
+      <div class="sim-layout">
+        <div class="canvas-box"><canvas id="c_echo"></canvas></div>
+        <div class="controls-panel">
+          <h3 id="s9_title">Lab 9: Ultrasonic Sonar &amp; CRO Echo Timer</h3>
+          <div class="control-group">
+            <label><span id="s9_l1">Seabed Depth $d$</span>: <span id="echo_d_v">150 m</span></label>
+            <input type="range" id="echo_d" min="40" max="300" step="10" value="150">
+          </div>
+          <div class="control-group">
+            <label><span id="s9_l2">Medium Speed $v$</span>: <span id="echo_v_v">1500 m/s</span></label>
+            <input type="range" id="echo_v" min="340" max="1500" step="20" value="1500">
+          </div>
+          <div class="readout-grid">
+            <div class="readout-item"><span id="s9_r1">Round-Trip Time $t$</span><strong id="echo_t_out">0.200 s</strong></div>
+            <div class="readout-item"><span id="s9_r2">CRO Divisions</span><strong id="echo_div_out">4.0 div</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-quiz" data-quiz="8"></div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <div class="section-header">
+      <h2 id="sec4Title">4. Graded Conventional Worked Examples &amp; Exercises</h2>
+      <span class="section-tag" id="sec4Tag">Paper 1B Structured Problem Training</span>
+    </div>
+
+    <div class="filter-bar" id="exFilters">
+      <button type="button" class="filter-pill active" data-lvl="all" id="exAll">All Levels</button>
+      <button type="button" class="filter-pill" data-lvl="lvl1" id="exL1">Level 1: Foundation</button>
+      <button type="button" class="filter-pill" data-lvl="lvl2" id="exL2">Level 2: Intermediate</button>
+      <button type="button" class="filter-pill" data-lvl="lvl3" id="exL3">Level 3: Advanced</button>
+    </div>
+
+    <div id="gradedContainer"></div>
+  </section>
+
+  <section id="pastpapers">
+    <div class="section-header">
+      <h2 id="sec5Title">5. HKDSE Physics Past Paper Bank (2012–2026)</h2>
+      <span class="section-tag" id="sec5Tag">30 Curated Paper 1A &amp; 1B Questions</span>
+    </div>
+
+    <div class="filter-bar" id="ppTypeFilters">
+      <button type="button" class="filter-pill active" data-type="all" id="ppAll">All Papers (30)</button>
+      <button type="button" class="filter-pill" data-type="1A" id="pp1A">Paper 1A (MC · 15)</button>
+      <button type="button" class="filter-pill" data-type="1B" id="pp1B">Paper 1B (Conventional · 15)</button>
+    </div>
+    <div class="filter-bar" id="ppYearFilters"></div>
+
+    <div id="ppContainer"></div>
+  </section>
+</div>
+
+<footer id="footerText">
+  HKDSE Physics Compulsory Topic III (Wave Motion) Bilingual Revision Hub &bull; Red highlights indicate exam-critical scoring keywords.
+</footer>
+
+<script>
+  let lang = 'en';
+  let currentExFilter = 'all';
+  let currentPpType = 'all';
+  let currentPpYear = 'all';
+  const quizScores = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  const quizAnswered = Array.from({ length: 9 }, () => [false, false, false]);
+
+  function typesetMath(el) {
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
+    }
+  }
+
+  function syncCanvas(canvas) {
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(300, Math.floor(rect.width || 620));
+    const h = Math.max(260, Math.floor(rect.height || 360));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  const i18n = {
+    en: {
+      brandTitle: "Wave Motion Revision Hub",
+      navNotes: "1. Core Notes",
+      navFormulas: "2. Formula Sheet",
+      navLabs: "3. 9 Interactive Labs",
+      navExamples: "4. Graded Examples",
+      navPastPapers: "5. 2012–2026 Past Papers",
+      heroTitle: "HKDSE Physics: Wave Motion & Phenomena (2012–2026)",
+      heroSub: "Bilingual interactive revision hub covering progressive & stationary waves, reflection, refraction & TIR, interference, diffraction, double slits & gratings, EM waves & polarization, and sonar acoustics—with <span class='kw' style='background:#fff;'>red exam keywords</span> and 30 past paper selections (2012–2026).",
+      stats: ["5 Syllabus Modules", "9 Interactive Labs", "27 Concept MCQs", "Graded Paper 1B Exercises", "2012–2026 Full Past Paper Bank"],
+      sec1Title: "1. Structured HKDSE Revision Notes",
+      sec1Tag: "Compulsory Topic III: Wave Motion",
+      sec2Title: "2. HKDSE Essential Wave Equations",
+      sec2Tag: "Data & Formulae Reference",
+      sec3Title: "3. Interactive Physics Lab (9 Simulators + 27 Concept Quizzes)",
+      sec3Tag: "Hands-On Exploration & Self-Check",
+      sec4Title: "4. Graded Conventional Worked Examples & Exercises",
+      sec4Tag: "Paper 1B Structured Problem Training",
+      sec5Title: "5. HKDSE Physics Past Paper Bank (2012–2026)",
+      sec5Tag: "30 Curated Paper 1A & 1B Questions",
+      tabs: [
+        "1. Nature of Waves", "2. Stationary Wave", "3. Reflection",
+        "4. Refraction & TIR", "5. Interference", "6. Diffraction",
+        "7. Two Slits & Grating", "8. EM Waves & Polarization", "9. Echo & Sonar"
+      ],
+      exFilters: ["All Levels", "Level 1: Foundation", "Level 2: Intermediate", "Level 3: Advanced"],
+      ppFilters: ["All Papers (30)", "Paper 1A (MC · 15)", "Paper 1B (Conventional · 15)"],
+      allYears: "All Years",
+      showHint: "💡 Show Hint",
+      showSol: "✅ Show Solution & Marking Scheme",
+      quizHead: "Concept Check Quiz (3 Questions)",
+      scoreLbl: "Score",
+      resetBtn: "Reset Quiz",
+      footer: "HKDSE Physics Compulsory Topic III (Wave Motion) Bilingual Revision Hub • Red highlights indicate exam-critical scoring keywords.",
+      notesHTML: `
+        <div class="card">
+          <h3>1.1 Nature of Waves &amp; Wave Graphs</h3>
+          <p>A <span class="kw">progressive wave</span> transfers <span class="kw">energy</span> without transferring matter.</p>
+          <ul>
+            <li><span class="kw">Transverse waves</span>: Particles oscillate <span class="kw">perpendicular ($\\perp$)</span> to wave propagation (string, water ripples, all EM waves).</li>
+            <li><span class="kw">Longitudinal waves</span>: Particles oscillate <span class="kw">parallel ($\\parallel$)</span> to wave propagation, forming alternating <span class="kw">compressions (C)</span> and <span class="kw">rarefactions (R)</span> (sound in air).</li>
+          </ul>
+          <div class="callout tip">
+            <strong>Examiner Method — Next-Instant Rule ($s\\text{–}x$ Graph):</strong>
+            Shift the waveform slightly in the direction of wave travel to read each particle's instantaneous velocity direction. At the exact centre of C or R, <span class="kw">particle displacement $s = 0$</span>.
+          </div>
+        </div>
+        <div class="card">
+          <h3>1.2 Ripple Tank Wave Phenomena</h3>
+          <ul>
+            <li><span class="kw">Reflection</span>: $i = r$; speed $v$, $\\lambda$, and <span class="kw">frequency $f$ remain unchanged</span>.</li>
+            <li><span class="kw">Refraction</span>: Entering shallow water decreases $v$ and $\\lambda$, while <span class="kw">frequency $f$ remains unchanged</span>: $\\frac{\\sin\\theta_1}{\\sin\\theta_2} = \\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2}$.</li>
+            <li><span class="kw">Diffraction</span>: Spreading around obstacles or gaps when <span class="kw">$w \\lesssim \\lambda$</span>; $v$, $\\lambda$, and $f$ are unchanged.</li>
+            <li><span class="kw">Interference</span>: In-phase coherent sources give constructive interference when <span class="kw">$\\Delta = n\\lambda$</span> and destructive when <span class="kw">$\\Delta = (n + \\tfrac{1}{2})\\lambda$</span>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>1.3 Stationary Waves &amp; Wave Nature of Light</h3>
+          <ul>
+            <li><span class="kw">Stationary waves</span>: Superposition of two identical waves travelling in <span class="kw">opposite directions</span>. Adjacent nodes ($N\\text{–}N$) are separated by <span class="kw">$\\lambda/2$</span>. Particles in the same loop are <span class="kw">in phase</span>; adjacent loops are in <span class="kw">anti-phase ($\\pi$)</span>.</li>
+            <li><span class="kw">Young's Double Slit</span>: Fringe spacing <span class="kw">$\\Delta y = \\frac{\\lambda D}{a}$</span> ($a \\ll D$).</li>
+            <li><span class="kw">Diffraction Grating</span>: Principal maxima at <span class="kw">$d\\sin\\theta = n\\lambda$</span> where $d = 1/N$ and <span class="kw">$n_{\\max} = \\lfloor d/\\lambda \\rfloor$</span>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>1.4 Electromagnetic Waves &amp; Sound</h3>
+          <ul>
+            <li><span class="kw">EM Spectrum</span> (increasing $f$, decreasing $\\lambda$): Radio $\\rightarrow$ Microwave $\\rightarrow$ IR $\\rightarrow$ Visible ($700\\text{–}400\\text{ nm}$) $\\rightarrow$ UV $\\rightarrow$ X-ray $\\rightarrow$ Gamma.</li>
+            <li>All EM waves travel at <span class="kw">$c = 3.00 \\times 10^8\\text{ m s}^{-1}$</span> in vacuum and are <span class="kw">transverse</span> (can be <span class="kw">polarized</span>).</li>
+            <li><span class="kw">Ultrasound ($f > 20\\text{ kHz}$)</span>: Shorter $\\lambda$ reduces diffraction and gives <span class="kw">higher spatial resolution</span> in sonar &amp; medical scans (<span class="kw">$d = \\frac{1}{2}vt$</span>).</li>
+          </ul>
+        </div>
+      `,
+      formulasHTML: `
+        <table>
+          <thead><tr><th>Topic</th><th>Equation</th><th>Exam-Critical Conditions</th></tr></thead>
+          <tbody>
+            <tr><td>Wave Kinematics</td><td>$$v = f\\lambda = \\frac{\\lambda}{T}$$</td><td><span class="kw">$f$ depends only on source</span>; $v$ depends on medium</td></tr>
+            <tr><td>Refraction &amp; TIR</td><td>$$n_1\\sin\\theta_1 = n_2\\sin\\theta_2, \\quad \\sin\\theta_c = \\frac{n_2}{n_1}$$</td><td>TIR requires <span class="kw">$n_1 > n_2$</span> and <span class="kw">$\\theta_1 > \\theta_c$</span></td></tr>
+            <tr><td>String Harmonics</td><td>$$L = \\frac{n\\lambda_n}{2} \\implies f_n = \\frac{nv}{2L}$$</td><td><span class="kw">$N\\text{–}N = A\\text{–}A = \\frac{\\lambda}{2}$</span></td></tr>
+            <tr><td>Double Slit &amp; Grating</td><td>$$\\Delta y = \\frac{\\lambda D}{a}, \\quad d\\sin\\theta = n\\lambda$$</td><td><span class="kw">$d = 1/N$</span>; round down <span class="kw">$n_{\\max} = \\lfloor d/\\lambda \\rfloor$</span></td></tr>
+            <tr><td>Malus's Law &amp; Echo</td><td>$$I = I_1\\cos^2\\theta, \\quad d = \\frac{vt}{2}$$</td><td>First polarizer gives <span class="kw">$I_1 = \\frac{1}{2}I_0$</span>; echo uses <span class="kw">round-trip $2d$</span></td></tr>
+          </tbody>
+        </table>
+      `
+    },
+    zh: {
+      brandTitle: "波動學溫習中心",
+      navNotes: "1. 核心筆記",
+      navFormulas: "2. 公式表",
+      navLabs: "3. 九大互動實驗",
+      navExamples: "4. 分級長題目範例",
+      navPastPapers: "5. 2012–2026 歷屆試題",
+      heroTitle: "HKDSE 物理科：波動與波現象溫習中心 (2012–2026)",
+      heroSub: "雙語互動溫習平台，涵蓋行進波與駐波、反射、折射與全內反射、干涉、繞射、雙縫與衍射光柵、電磁波與偏振及超聲波聲納——特設<span class='kw' style='background:#fff;'>紅色考試得分關鍵詞</span>及 2012–2026 年共 30 題精選試題。",
+      stats: ["5 大課程單元", "9 個互動物理模擬器", "27 題概念檢測 MC", "分級 Paper 1B 長題目", "2012–2026 逐年真題庫"],
+      sec1Title: "1. HKDSE 物理科核心溫習筆記",
+      sec1Tag: "必修部分課題 III：波動",
+      sec2Title: "2. HKDSE 必備波動公式表",
+      sec2Tag: "數據及公式參考",
+      sec3Title: "3. 互動物理實驗室（9 個模擬器 + 27 題概念測驗）",
+      sec3Tag: "動手探究與即時自測",
+      sec4Title: "4. 分級傳統題（Paper 1B）範例與練習",
+      sec4Tag: "由淺入深長題目訓練",
+      sec5Title: "5. HKDSE 物理科歷屆試題精選 (2012–2026)",
+      sec5Tag: "共 30 題 Paper 1A 選擇題及 Paper 1B 傳統題",
+      tabs: [
+        "1. 波的本質", "2. 駐波", "3. 波的反射",
+        "4. 折射與全內反射", "5. 波的干涉", "6. 波的繞射",
+        "7. 雙縫與衍射光柵", "8. 電磁波與偏振", "9. 回聲與聲納"
+      ],
+      exFilters: ["全部難度", "第一級：基礎", "第二級：進階", "第三級：高階綜合"],
+      ppFilters: ["全部試題 (30)", "卷一甲 MC (15)", "卷一乙 傳統題 (15)"],
+      allYears: "全部年份",
+      showHint: "💡 顯示提示",
+      showSol: "✅ 顯示完整題解及評分標準",
+      quizHead: "概念檢測小測驗（3 題選擇題）",
+      scoreLbl: "得分",
+      resetBtn: "重設測驗",
+      footer: "HKDSE 物理科必修課題 III（波動）雙語互動溫習平台 • 紅色標示為公開試評分關鍵詞。",
+      notesHTML: `
+        <div class="card">
+          <h3>1.1 波的本質與波形圖線</h3>
+          <p><span class="kw">行進波</span>傳遞<span class="kw">能量</span>而不傳遞物質。</p>
+          <ul>
+            <li><span class="kw">橫波</span>：質點振動方向與波傳播方向<span class="kw">互相垂直（$\\perp$）</span>（如弦波、水波、所有電磁波）。</li>
+            <li><span class="kw">縱波</span>：質點振動方向與波傳播方向<span class="kw">互相平行（$\\parallel$）</span>，形成交替的<span class="kw">密部（C）</span>與<span class="kw">疏部（R）</span>（如空氣中的聲波）。</li>
+          </ul>
+          <div class="callout tip">
+            <strong>考官解題法 — 下一刻波形法（$s\\text{–}x$ 圖）：</strong>
+            將波形沿波傳播方向微微平移，即可判斷各質點的瞬時運動方向。在密部或疏部正中心，<span class="kw">質點位移 $s = 0$</span>。
+          </div>
+        </div>
+        <div class="card">
+          <h3>1.2 水波槽波動現象</h3>
+          <ul>
+            <li><span class="kw">反射</span>：$i = r$；波速 $v$、波長 $\\lambda$ 及<span class="kw">頻率 $f$ 均維持不變</span>。</li>
+            <li><span class="kw">折射</span>：進入淺水區時波速 $v$ 與波長 $\\lambda$ 減少，但<span class="kw">頻率 $f$ 維持不變</span>：$\frac{\\sin\\theta_1}{\\sin\\theta_2} = \\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2}$。</li>
+            <li><span class="kw">繞射</span>：當狹縫闊度 <span class="kw">$w \\lesssim \\lambda$</span> 時繞射最明顯；繞射後 $v$、$\\lambda$ 及 $f$ 均不變。</li>
+            <li><span class="kw">干涉</span>：同相相干波源在<span class="kw">程差 $\\Delta = n\\lambda$</span> 處產生相長干涉，在 <span class="kw">$\\Delta = (n + \\tfrac{1}{2})\\lambda$</span> 處產生相消干涉。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>1.3 駐波與光的波動本質</h3>
+          <ul>
+            <li><span class="kw">駐波</span>：由兩列振幅與頻率相同、<span class="kw">方向相反</span>的行進波疊加而成。相鄰波節距離（$N\\text{–}N$）為 <span class="kw">$\\lambda/2$</span>。同一波腹環內的質點<span class="kw">同相</span>振動；相鄰波腹環則<span class="kw">反相（$\\pi$）</span>振動。</li>
+            <li><span class="kw">楊氏雙縫干涉</span>：條紋間距 <span class="kw">$\\Delta y = \\frac{\\lambda D}{a}$</span>（$a \\ll D$）。</li>
+            <li><span class="kw">衍射光柵</span>：主極大條件為 <span class="kw">$d\\sin\\theta = n\\lambda$</span>，其中 $d = 1/N$，最高級數 <span class="kw">$n_{\\max} = \\lfloor d/\\lambda \\rfloor$</span>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>1.4 電磁波譜與聲波</h3>
+          <ul>
+            <li><span class="kw">電磁波譜</span>（頻率遞增、波長遞減）：無線電波 $\\rightarrow$ 微波 $\\rightarrow$ 紅外線 $\\rightarrow$ 可見光（$700\\text{–}400\\text{ nm}$）$\\rightarrow$ 紫外線 $\\rightarrow$ X 射線 $\\rightarrow$ 伽瑪射線。</li>
+            <li>所有電磁波在真空中速率均為 <span class="kw">$c = 3.00 \\times 10^8\\text{ m s}^{-1}$</span>，且均為<span class="kw">橫波</span>（可被<span class="kw">偏振</span>）。</li>
+            <li><span class="kw">超聲波（$f > 20\\text{ kHz}$）</span>：波長較短，繞射效應較弱，能提供<span class="kw">更高的空間解像度</span>（回聲測距 <span class="kw">$d = \\frac{1}{2}vt$</span>）。</li>
+          </ul>
+        </div>
+      `,
+      formulasHTML: `
+        <table>
+          <thead><tr><th>課題</th><th>公式</th><th>考試關鍵條件</th></tr></thead>
+          <tbody>
+            <tr><td>波動運動學</td><td>$$v = f\\lambda = \\frac{\\lambda}{T}$$</td><td><span class="kw">頻率 $f$ 僅取決於波源</span>；波速 $v$ 取決於介質</td></tr>
+            <tr><td>折射與全內反射</td><td>$$n_1\\sin\\theta_1 = n_2\\sin\\theta_2, \\quad \\sin\\theta_c = \\frac{n_2}{n_1}$$</td><td>全內反射必須滿足 <span class="kw">$n_1 > n_2$</span> 且 <span class="kw">$\\theta_1 > \\theta_c$</span></td></tr>
+            <tr><td>弦線諧波</td><td>$$L = \\frac{n\\lambda_n}{2} \\implies f_n = \\frac{nv}{2L}$$</td><td><span class="kw">相鄰波節距離 $N\\text{–}N = \\frac{\\lambda}{2}$</span></td></tr>
+            <tr><td>雙縫與衍射光柵</td><td>$$\\Delta y = \\frac{\\lambda D}{a}, \\quad d\\sin\\theta = n\\lambda$$</td><td><span class="kw">$d = 1/N$</span>；最高級數須向下取整 <span class="kw">$n_{\\max} = \\lfloor d/\\lambda \\rfloor$</span></td></tr>
+            <tr><td>馬呂斯定律與回聲</td><td>$$I = I_1\\cos^2\\theta, \\quad d = \\frac{vt}{2}$$</td><td>首塊偏振片後 <span class="kw">$I_1 = \\frac{1}{2}I_0$</span>；回聲須計算<span class="kw">來回距離 $2d$</span></td></tr>
+          </tbody>
+        </table>
+      `
+    }
+  };
+
+  const conceptQuizzes = [
+    [
+      {
+        en: {
+          q: "1. A <span class='kw'>transverse wave</span> travels to the right. Particle $P$ is momentarily at equilibrium ($s = 0$) on a downward-sloping section. How is $P$ moving?",
+          opts: ["A. Upwards ($+y$)", "B. Downwards ($-y$)", "C. To the right ($+x$)", "D. Momentarily at rest"],
+          hint: "Click 'Pause / Next-Instant' in Lab 1 and check the yellow dashed waveform.",
+          exp: "<span class='kw'>Next-instant rule</span>: Shifting the wave slightly right brings the crest on the left to $P$, so $P$ moves <span class='kw'>upwards ($+y$)</span>."
+        },
+        zh: {
+          q: "1. 一列<span class='kw'>橫波</span>向右傳播。質點 $P$ 瞬時位於平衡位置（$s = 0$）的右下斜坡上。問 $P$ 正向哪個方向運動？",
+          opts: ["A. 向上（$+y$）", "B. 向下（$-y$）", "C. 向右（$+x$）", "D. 瞬時靜止"],
+          hint: "點擊實驗 1 的「暫停 / 下一刻波形」，觀察黃色虛線位置。",
+          exp: "<span class='kw'>下一刻波形法</span>：將波形微微向右平移，左側波峰移向 $P$，故 $P$ 正<span class='kw'>向上（$+y$）</span>運動。"
+        },
+        ans: 0
+      },
+      {
+        en: {
+          q: "2. At the exact centre of a <span class='kw'>compression</span> in a longitudinal wave, what is the particle displacement $s$?",
+          opts: ["A. Maximum positive", "B. Maximum negative", "C. Zero ($s = 0$)", "D. Equal to $\\lambda/2$"],
+          hint: "Switch Lab 1 to Longitudinal (C/R) and observe particles crowding symmetrically toward C.",
+          exp: "Particles on both sides shift symmetrically inward toward the compression centre, so the central particle has <span class='kw'>zero displacement ($s = 0$)</span>."
+        },
+        zh: {
+          q: "2. 在縱波的<span class='kw'>密部</span>正中心，質點的位移 $s$ 是多少？",
+          opts: ["A. 最大正位移", "B. 最大負位移", "C. 零（$s = 0$）", "D. 等於 $\\lambda/2$"],
+          hint: "在實驗 1 切換至「縱波」，觀察兩側質點如何向密部中心靠攏。",
+          exp: "密部兩側的質點對稱地向中心靠攏，因此密部正中心質點的<span class='kw'>位移為零（$s = 0$）</span>。"
+        },
+        ans: 2
+      },
+      {
+        en: {
+          q: "3. If the <span class='kw'>frequency $f$</span> of a wave on a uniform string is doubled at constant tension, its <span class='kw'>wavelength $\\lambda$</span>:",
+          opts: ["A. Doubles", "B. Halves", "C. Remains unchanged", "D. Quadruples"],
+          hint: "Wave speed $v$ is fixed by string tension and linear density.",
+          exp: "Since <span class='kw'>$v$ is unchanged</span> in the same medium and $v = f\\lambda$, doubling $f$ <span class='kw'>halves $\\lambda$</span>."
+        },
+        zh: {
+          q: "3. 若張力不變的均勻弦線上波的<span class='kw'>頻率 $f$</span> 增至兩倍，其<span class='kw'>波長 $\\lambda$</span> 會如何變化？",
+          opts: ["A. 增至兩倍", "B. 減半", "C. 維持不變", "D. 增至四倍"],
+          hint: "同一介質下的波速 $v$ 維持不變。",
+          exp: "由於介質不變，<span class='kw'>波速 $v$ 維持不變</span>；根據 $v = f\\lambda$，頻率加倍會使<span class='kw'>波長減半</span>。"
+        },
+        ans: 1
+      }
+    ],
+    [
+      {
+        en: {
+          q: "1. A string of length $L = 1.20\\text{ m}$ vibrates in its <span class='kw'>3rd harmonic ($n = 3$)</span>. What is the wavelength $\\lambda$?",
+          opts: ["A. $0.40\\text{ m}$", "B. $0.60\\text{ m}$", "C. $0.80\\text{ m}$", "D. $1.20\\text{ m}$"],
+          hint: "Set $n = 3$ in Lab 2 and use $L = \\frac{3}{2}\\lambda$.",
+          exp: "For $n = 3$, <span class='kw'>$L = \\frac{3\\lambda}{2}$</span> $\\implies \\lambda = \\frac{2(1.20)}{3} = $ <span class='kw'>$0.80\\text{ m}$</span>."
+        },
+        zh: {
+          q: "1. 長度為 $L = 1.20\\text{ m}$ 的弦線以<span class='kw'>第三諧波（$n = 3$）</span>振動，求其波長 $\\lambda$。",
+          opts: ["A. $0.40\\text{ m}$", "B. $0.60\\text{ m}$", "C. $0.80\\text{ m}$", "D. $1.20\\text{ m}$"],
+          hint: "在實驗 2 設定 $n = 3$，利用 $L = \\frac{3}{2}\\lambda$ 計算。",
+          exp: "當 $n = 3$ 時，<span class='kw'>$L = \\frac{3\\lambda}{2}$</span> $\\implies \\lambda = \\frac{2(1.20)}{3} = $ <span class='kw'>$0.80\\text{ m}$</span>。"
+        },
+        ans: 2
+      },
+      {
+        en: {
+          q: "2. What is the <span class='kw'>phase difference</span> between two particles in <span class='kw'>adjacent loops</span> of a stationary wave?",
+          opts: ["A. $0$", "B. $\\pi/2\\text{ rad}$", "C. $\\pi\\text{ rad}$ (anti-phase)", "D. Depends on separation"],
+          hint: "Observe adjacent loops in Lab 2: one moves up while the other moves down.",
+          exp: "Particles in adjacent loops always oscillate in <span class='kw'>anti-phase ($\\pi\\text{ rad}$)</span>."
+        },
+        zh: {
+          q: "2. 駐波中位於<span class='kw'>相鄰波腹環</span>的兩個質點，其<span class='kw'>相位差</span>是多少？",
+          opts: ["A. $0$", "B. $\\pi/2\\text{ rad}$", "C. $\\pi\\text{ rad}$（反相）", "D. 視乎距離而定"],
+          hint: "觀察實驗 2 中相鄰兩個波腹環的上下運動方向。",
+          exp: "駐波中相鄰波腹環的質點永遠以<span class='kw'>反相（$\\pi\\text{ rad}$）</span>振動。"
+        },
+        ans: 2
+      },
+      {
+        en: {
+          q: "3. Which statement is true for a <span class='kw'>stationary wave</span>?",
+          opts: ["A. Net energy is transmitted along the wave", "B. All particles have the same amplitude", "C. Nodes have permanently zero amplitude", "D. Adjacent nodes are $\\lambda$ apart"],
+          hint: "Check the red node markers in Lab 2.",
+          exp: "<span class='kw'>Nodes</span> remain permanently at <span class='kw'>zero amplitude</span>, and adjacent nodes are $\\lambda/2$ apart."
+        },
+        zh: {
+          q: "3. 下列哪項關於<span class='kw'>駐波</span>的敘述正確？",
+          opts: ["A. 淨能量沿波傳播方向傳遞", "B. 所有質點具有相同振幅", "C. 波節的振幅永遠為零", "D. 相鄰波節相距 $\\lambda$"],
+          hint: "觀察實驗 2 中的紅色波節標記。",
+          exp: "<span class='kw'>波節</span>的振幅永遠為<span class='kw'>零</span>，而相鄰波節相距 $\\lambda/2$。"
+        },
+        ans: 2
+      }
+    ],
+    [
+      {
+        en: {
+          q: "1. A crest reflects off a <span class='kw'>fixed end</span>. What is the phase change of the reflected pulse?",
+          opts: ["A. $0\\text{ rad}$ (upright)", "B. $\\pi\\text{ rad}$ (inverted trough)", "C. $\\pi/2\\text{ rad}$", "D. $2\\pi\\text{ rad}$"],
+          hint: "Select 'Fixed End' in Lab 3.",
+          exp: "Reflection at a <span class='kw'>fixed end</span> introduces a <span class='kw'>$\\pi\\text{ rad}$ phase change</span> (crest becomes an inverted trough)."
+        },
+        zh: {
+          q: "1. 一個波峰在<span class='kw'>固定端</span>反射後，反射脈衝的相位改變是多少？",
+          opts: ["A. $0\\text{ rad}$（正立）", "B. $\\pi\\text{ rad}$（倒立波谷）", "C. $\\pi/2\\text{ rad}$", "D. $2\\pi\\text{ rad}$"],
+          hint: "在實驗 3 選擇「固定端」並觀察反射波。",
+          exp: "波在<span class='kw'>固定端</span>反射會產生 <span class='kw'>$\\pi\\text{ rad}$ 相位改變</span>（波峰反轉為波谷）。"
+        },
+        ans: 1
+      },
+      {
+        en: {
+          q: "2. When a pulse of amplitude $A$ reflects off a <span class='kw'>free end</span>, the maximum displacement of the end ring is:",
+          opts: ["A. $0$", "B. $A$", "C. $2A$", "D. $A/2$"],
+          hint: "Select 'Free End' in Lab 3 and watch the green ring peak.",
+          exp: "Incident $+A$ and uninverted reflected $+A$ superpose constructively to give <span class='kw'>$2A$</span>."
+        },
+        zh: {
+          q: "2. 振幅為 $A$ 的脈衝在<span class='kw'>自由端</span>反射時，末端圓環的最大位移是多少？",
+          opts: ["A. $0$", "B. $A$", "C. $2A$", "D. $A/2$"],
+          hint: "在實驗 3 選擇「自由端」，觀察綠色圓環的最高點。",
+          exp: "入射波 $+A$ 與無反相的反射波 $+A$ 相長疊加，最大位移為 <span class='kw'>$2A$</span>。"
+        },
+        ans: 2
+      },
+      {
+        en: {
+          q: "3. Upon reflection from a plane barrier, which property of water waves <span class='kw'>remains unchanged</span>?",
+          opts: ["A. Speed $v$, wavelength $\\lambda$, and frequency $f$", "B. Propagation direction only", "C. Wavefront velocity vector", "D. None of the above"],
+          hint: "The wave stays in the exact same water depth.",
+          exp: "Because the medium is unchanged, <span class='kw'>$v$, $\\lambda$, and $f$ all remain unchanged</span>."
+        },
+        zh: {
+          q: "3. 水波在平面障礙物反射後，下列哪項物理量<span class='kw'>維持不變</span>？",
+          opts: ["A. 波速 $v$、波長 $\\lambda$ 及頻率 $f$", "B. 僅傳播方向", "C. 波前速度矢量", "D. 以上皆非"],
+          hint: "反射前後水深完全相同。",
+          exp: "由於介質沒有改變，<span class='kw'>波速 $v$、波長 $\\lambda$ 及頻率 $f$ 均維持不變</span>。"
+        },
+        ans: 0
+      }
+    ],
+    [
+      {
+        en: {
+          q: "1. Light travels from glass ($n_1 = 1.50$) into air ($n_2 = 1.00$). What is the <span class='kw'>critical angle $\\theta_c$</span>?",
+          opts: ["A. $30.0^\\circ$", "B. $41.8^\\circ$", "C. $48.6^\\circ$", "D. $60.0^\\circ$"],
+          hint: "Use $\\sin\\theta_c = n_2 / n_1$ or read Lab 4.",
+          exp: "<span class='kw'>$\\sin\\theta_c = \\frac{1.00}{1.50}$</span> $\\implies \\theta_c = $ <span class='kw'>$41.8^\\circ$</span>."
+        },
+        zh: {
+          q: "1. 光線由玻璃（$n_1 = 1.50$）射向空氣（$n_2 = 1.00$），求<span class='kw'>臨界角 $\\theta_c$</span>。",
+          opts: ["A. $30.0^\\circ$", "B. $41.8^\\circ$", "C. $48.6^\\circ$", "D. $60.0^\\circ$"],
+          hint: "利用 $\\sin\\theta_c = n_2 / n_1$ 計算。",
+          exp: "<span class='kw'>$\\sin\\theta_c = \\frac{1.00}{1.50}$</span> $\\implies \\theta_c = $ <span class='kw'>$41.8^\\circ$</span>。"
+        },
+        ans: 1
+      },
+      {
+        en: {
+          q: "2. When water waves pass from <span class='kw'>deep to shallow</span> water, which row is correct?",
+          opts: ["A. $v$ decreases, $\\lambda$ decreases, $f$ unchanged", "B. $v$ increases, $\\lambda$ increases, $f$ unchanged", "C. $v$ decreases, $\\lambda$ unchanged, $f$ decreases", "D. $v$ unchanged, $\\lambda$ decreases, $f$ increases"],
+          hint: "Frequency is fixed by the source vibrator.",
+          exp: "Shallow water slows waves (<span class='kw'>$v$ decreases</span>) and shortens <span class='kw'>$\\lambda$</span>, while <span class='kw'>$f$ remains unchanged</span>."
+        },
+        zh: {
+          q: "2. 水波由<span class='kw'>深水區進入淺水區</span>時，下列哪項正確？",
+          opts: ["A. $v$ 減少，$\\lambda$ 減少，$f$ 不變", "B. $v$ 增加，$\\lambda$ 增加，$f$ 不變", "C. $v$ 減少，$\\lambda$ 不變，$f$ 減少", "D. $v$ 不變，$\\lambda$ 減少，$f$ 增加"],
+          hint: "頻率僅由波源決定。",
+          exp: "進入淺水區時<span class='kw'>波速 $v$ 減少</span>、<span class='kw'>波長 $\\lambda$ 減少</span>，但<span class='kw'>頻率 $f$ 維持不變</span>。"
+        },
+        ans: 0
+      },
+      {
+        en: {
+          q: "3. Which conditions are required for <span class='kw'>total internal reflection (TIR)</span>?",
+          opts: ["A. $n_1 < n_2$ and $\\theta_1 > \\theta_c$", "B. $n_1 > n_2$ and $\\theta_1 > \\theta_c$", "C. $n_1 > n_2$ and $\\theta_1 < \\theta_c$", "D. $n_1 = n_2$ and $\\theta_1 = 90^\\circ$"],
+          hint: "Test $n_1 > n_2$ and $\\theta_1 > \\theta_c$ in Lab 4.",
+          exp: "TIR requires light travelling from an <span class='kw'>optically denser medium ($n_1 > n_2$)</span> with <span class='kw'>$\\theta_1 > \\theta_c$</span>."
+        },
+        zh: {
+          q: "3. 發生<span class='kw'>全內反射（TIR）</span>必須滿足哪兩個條件？",
+          opts: ["A. $n_1 < n_2$ 且 $\\theta_1 > \\theta_c$", "B. $n_1 > n_2$ 且 $\\theta_1 > \\theta_c$", "C. $n_1 > n_2$ 且 $\\theta_1 < \\theta_c$", "D. $n_1 = n_2$ 且 $\\theta_1 = 90^\\circ$"],
+          hint: "在實驗 4 設定 $n_1 > n_2$ 並增大入射角 $\\theta_1$。",
+          exp: "全內反射必須由<span class='kw'>光密介質射向光疏介質（$n_1 > n_2$）</span>，且入射角 <span class='kw'>$\\theta_1 > \\theta_c$</span>。"
+        },
+        ans: 1
+      }
+    ],
+    [
+      {
+        en: {
+          q: "1. Two <span class='kw'>in-phase</span> sources emit waves of $\\lambda = 3.0\\text{ cm}$. At $P$, $S_1P = 18.0\\text{ cm}$ and $S_2P = 22.5\\text{ cm}$. What occurs at $P$?",
+          opts: ["A. Constructive interference", "B. Destructive interference", "C. Total internal reflection", "D. No superposition"],
+          hint: "Find path difference $\\Delta = |22.5 - 18.0|$ in terms of $\\lambda$.",
+          exp: "<span class='kw'>Path difference $\\Delta = 4.5\\text{ cm} = 1.5\\lambda$</span> $= (1 + \\tfrac{1}{2})\\lambda$, giving <span class='kw'>destructive interference</span>."
+        },
+        zh: {
+          q: "1. 兩個<span class='kw'>同相</span>波源發出波長 $\\lambda = 3.0\\text{ cm}$ 的波。若 $S_1P = 18.0\\text{ cm}$ 且 $S_2P = 22.5\\text{ cm}$，問 $P$ 點發生哪種干涉？",
+          opts: ["A. 相長干涉", "B. 相消干涉", "C. 全內反射", "D. 沒有疊加"],
+          hint: "計算程差 $\\Delta = |22.5 - 18.0|$ 為多少個 $\\lambda$。",
+          exp: "<span class='kw'>程差 $\\Delta = 4.5\\text{ cm} = 1.5\\lambda$</span> $= (1 + \\tfrac{1}{2})\\lambda$，故發生<span class='kw'>相消干涉</span>。"
+        },
+        ans: 1
+      },
+      {
+        en: {
+          q: "2. If the two sources in Q1 oscillate in <span class='kw'>anti-phase</span>, what occurs at $P$ ($\\Delta = 1.5\\lambda$)?",
+          opts: ["A. Constructive interference", "B. Destructive interference", "C. Zero amplitude", "D. Frequency doubles"],
+          hint: "Switch Lab 5 to 'Anti-Phase Sources'.",
+          exp: "With <span class='kw'>anti-phase sources</span>, $\\Delta = (n + \\tfrac{1}{2})\\lambda$ produces <span class='kw'>constructive interference</span>."
+        },
+        zh: {
+          q: "2. 若第 1 題的兩個波源改為<span class='kw'>反相</span>振動，$P$ 點（$\\Delta = 1.5\\lambda$）會發生什麼？",
+          opts: ["A. 相長干涉", "B. 相消干涉", "C. 振幅為零", "D. 頻率加倍"],
+          hint: "在實驗 5 切換至「反相波源」。",
+          exp: "當波源<span class='kw'>反相</span>時，程差 $\\Delta = (n + \\tfrac{1}{2})\\lambda$ 反而產生<span class='kw'>相長干涉</span>。"
+        },
+        ans: 0
+      },
+      {
+        en: {
+          q: "3. Increasing source separation $d$ causes the interference nodal lines to:",
+          opts: ["A. Spread further apart", "B. Move closer together", "C. Disappear", "D. Stay fixed"],
+          hint: "Slide $d$ up in Lab 5.",
+          exp: "Since $\\sin\\theta \\approx \\lambda / d$, increasing $d$ moves nodal lines <span class='kw'>closer together</span>."
+        },
+        zh: {
+          q: "3. 增加兩相干波源的間距 $d$，干涉節線會如何變化？",
+          opts: ["A. 彼此分得更開", "B. 彼此靠得更近", "C. 完全消失", "D. 維持不變"],
+          hint: "在實驗 5 調大波源間距 $d$。",
+          exp: "根據 $\\sin\\theta \\approx \\lambda / d$，增大 $d$ 會使節線<span class='kw'>彼此靠得更近</span>。"
+        },
+        ans: 1
+      }
+    ],
+    [
+      {
+        en: {
+          q: "1. Water waves of $\\lambda = 2.5\\text{ cm}$ pass through a gap $w$. Which $w$ gives the <span class='kw'>most pronounced diffraction</span>?",
+          opts: ["A. $12.0\\text{ cm}$", "B. $8.0\\text{ cm}$", "C. $5.0\\text{ cm}$", "D. $2.0\\text{ cm}$"],
+          hint: "Set $w = 2.0\\text{ cm}$ in Lab 6.",
+          exp: "Diffraction is strongest when <span class='kw'>$w \\lesssim \\lambda$</span> ($2.0\\text{ cm} < 2.5\\text{ cm}$)."
+        },
+        zh: {
+          q: "1. 波長 $\\lambda = 2.5\\text{ cm}$ 的水波通過闊度為 $w$ 的狹縫，哪個 $w$ 的<span class='kw'>繞射最明顯</span>？",
+          opts: ["A. $12.0\\text{ cm}$", "B. $8.0\\text{ cm}$", "C. $5.0\\text{ cm}$", "D. $2.0\\text{ cm}$"],
+          hint: "在實驗 6 將狹縫闊度 $w$ 調至 $2.0\\text{ cm}$。",
+          exp: "當狹縫闊度 <span class='kw'>$w \\lesssim \\lambda$</span>（$2.0\\text{ cm} < 2.5\\text{ cm}$）時，繞射最為顯著。"
+        },
+        ans: 3
+      },
+      {
+        en: {
+          q: "2. After diffracting through a narrow slit, which wave quantity <span class='kw'>does NOT change</span>?",
+          opts: ["A. Wavefront curvature", "B. Wavelength $\\lambda$, speed $v$, and frequency $f$", "C. Intensity per unit area", "D. Angular spread"],
+          hint: "The medium depth is uniform on both sides of the slit.",
+          exp: "Diffraction alters wavefront shape only; <span class='kw'>$\\lambda$, $v$, and $f$ are unchanged</span>."
+        },
+        zh: {
+          q: "2. 平面波通過狹縫繞射後，下列哪項物理量<span class='kw'>維持不變</span>？",
+          opts: ["A. 波前曲率", "B. 波長 $\\lambda$、波速 $v$ 及頻率 $f$", "C. 單位面積強度", "D. 擴散角度"],
+          hint: "狹縫兩側的水深相同。",
+          exp: "繞射只改變波前形狀，<span class='kw'>波長 $\\lambda$、波速 $v$ 及頻率 $f$ 均維持不變</span>。"
+        },
+        ans: 1
+      },
+      {
+        en: {
+          q: "3. Radio waves diffract around hills much more than visible light because radio waves have:",
+          opts: ["A. Higher speed", "B. Much longer wavelength $\\lambda$", "C. Longitudinal oscillations", "D. Higher photon energy"],
+          hint: "Compare $\\lambda$ with hill width $w$.",
+          exp: "Radio waves have <span class='kw'>much longer wavelengths $\\lambda$</span> comparable to building/hill dimensions."
+        },
+        zh: {
+          q: "3. 無線電波比可見光更容易繞過山丘，原因是無線電波具有：",
+          opts: ["A. 更高波速", "B. 長得多的波長 $\\lambda$", "C. 縱波振動", "D. 更高光子能量"],
+          hint: "比較波長 $\\lambda$ 與山丘尺寸 $w$。",
+          exp: "無線電波具有<span class='kw'>長得多的波長 $\\lambda$</span>，與山丘尺寸相若，故繞射明顯。"
+        },
+        ans: 1
+      }
+    ],
+    [
+      {
+        en: {
+          q: "1. In Young's double-slit experiment, replacing red light ($650\\text{ nm}$) with blue light ($450\\text{ nm}$) causes fringe spacing $\\Delta y$ to:",
+          opts: ["A. Increase", "B. Decrease", "C. Stay unchanged", "D. Become zero"],
+          hint: "Lower $\\lambda$ in Lab 7.",
+          exp: "Since <span class='kw'>$\\Delta y = \\frac{\\lambda D}{a} \\propto \\lambda$</span>, shorter wavelength <span class='kw'>decreases $\\Delta y$</span>."
+        },
+        zh: {
+          q: "1. 在楊氏雙縫實驗中，將紅光（$650\\text{ nm}$）換成藍光（$450\\text{ nm}$），條紋間距 $\\Delta y$ 會：",
+          opts: ["A. 增加", "B. 減少", "C. 維持不變", "D. 變為零"],
+          hint: "在實驗 7 調低波長 $\\lambda$。",
+          exp: "根據 <span class='kw'>$\\Delta y = \\frac{\\lambda D}{a} \\propto \\lambda$</span>，波長較短會使 <span class='kw'>$\\Delta y$ 減少</span>。"
+        },
+        ans: 1
+      },
+      {
+        en: {
+          q: "2. A grating ($500\\text{ lines mm}^{-1}$) is illuminated by $650\\text{ nm}$ light. What is the <span class='kw'>maximum order $n_{\\max}$</span>?",
+          opts: ["A. $1$", "B. $2$", "C. $3$", "D. $4$"],
+          hint: "Switch Lab 7 to Diffraction Grating and check $n_{\\max} = \\lfloor d/\\lambda \\rfloor$.",
+          exp: "$d = 2.0 \\times 10^{-6}\\text{ m}$; <span class='kw'>$n_{\\max} = \\lfloor d/\\lambda \\rfloor = \\lfloor 3.08 \\rfloor = 3$</span>."
+        },
+        zh: {
+          q: "2. 以 $650\\text{ nm}$ 光垂直照射每毫米 $500$ 條線的衍射光柵，求<span class='kw'>最高可見級數 $n_{\\max}$</span>。",
+          opts: ["A. $1$", "B. $2$", "C. $3$", "D. $4$"],
+          hint: "在實驗 7 切換至「衍射光柵」並利用 $n_{\\max} = \\lfloor d/\\lambda \\rfloor$。",
+          exp: "$d = 2.0 \\times 10^{-6}\\text{ m}$；<span class='kw'>$n_{\\max} = \\lfloor d/\\lambda \\rfloor = \\lfloor 3.08 \\rfloor = 3$</span>。"
+        },
+        ans: 2
+      },
+      {
+        en: {
+          q: "3. For white light passing through a diffraction grating, which colour is diffracted through the <span class='kw'>largest angle</span>?",
+          opts: ["A. Violet", "B. Blue", "C. Green", "D. Red"],
+          hint: "From $d\\sin\\theta = n\\lambda$, larger $\\lambda$ gives larger $\\theta$.",
+          exp: "<span class='kw'>Red light</span> has the longest visible wavelength, so it has the <span class='kw'>largest diffraction angle</span>."
+        },
+        zh: {
+          q: "3. 白光通過衍射光柵時，哪種色光的<span class='kw'>衍射角最大</span>？",
+          opts: ["A. 紫光", "B. 藍光", "C. 綠光", "D. 紅光"],
+          hint: "由 $d\\sin\\theta = n\\lambda$ 可知，波長愈長，衍射角愈大。",
+          exp: "<span class='kw'>紅光</span>在可見光中波長最長，因此其<span class='kw'>衍射角最大</span>。"
+        },
+        ans: 3
+      }
+    ],
+    [
+      {
+        en: {
+          q: "1. Unpolarized light ($I_0$) passes through two ideal polarizers at <span class='kw'>$60^\\circ$</span> to each other. What is the emergent intensity?",
+          opts: ["A. $0.500\\,I_0$", "B. $0.250\\,I_0$", "C. $0.125\\,I_0$", "D. $0.0625\\,I_0$"],
+          hint: "Set $\\theta = 60^\\circ$ in Lab 8; first polarizer halves $I_0$.",
+          exp: "<span class='kw'>$I = (0.5\\,I_0)\\cos^2 60^\\circ = 0.125\\,I_0$</span>."
+        },
+        zh: {
+          q: "1. 強度為 $I_0$ 的非偏振光通過兩塊透振軸夾角為 <span class='kw'>$60^\\circ$</span> 的理想偏振片後，出射光強是多少？",
+          opts: ["A. $0.500\\,I_0$", "B. $0.250\\,I_0$", "C. $0.125\\,I_0$", "D. $0.0625\\,I_0$"],
+          hint: "在實驗 8 設定 $\\theta = 60^\\circ$；首塊偏振片使光強減半。",
+          exp: "<span class='kw'>$I = (0.5\\,I_0)\\cos^2 60^\\circ = 0.125\\,I_0$</span>。"
+        },
+        ans: 2
+      },
+      {
+        en: {
+          q: "2. Which property distinguishes X-rays from radio waves in a <span class='kw'>vacuum</span>?",
+          opts: ["A. Higher speed", "B. Longitudinal nature", "C. Higher frequency and shorter wavelength", "D. Cannot be polarized"],
+          hint: "All EM waves travel at $c$ in vacuum.",
+          exp: "Both travel at $c$, but X-rays have <span class='kw'>higher frequency and shorter wavelength</span>."
+        },
+        zh: {
+          q: "2. 在<span class='kw'>真空</span>中，X 射線與無線電波的主要分別是：",
+          opts: ["A. 波速較高", "B. 屬於縱波", "C. 頻率較高且波長較短", "D. 不能被偏振"],
+          hint: "所有電磁波在真空中速率均為 $c$。",
+          exp: "兩者真空速率皆為 $c$，但 X 射線具有<span class='kw'>較高頻率及較短波長</span>。"
+        },
+        ans: 2
+      },
+      {
+        en: {
+          q: "3. <span class='kw'>Polarization</span> proves that electromagnetic waves are:",
+          opts: ["A. Longitudinal", "B. Transverse", "C. Mechanical", "D. Stationary"],
+          hint: "Only oscillations perpendicular to travel can be filtered by a slit axis.",
+          exp: "Only <span class='kw'>transverse waves</span> can undergo <span class='kw'>polarization</span>."
+        },
+        zh: {
+          q: "3. <span class='kw'>偏振現象</span>證明了電磁波是：",
+          opts: ["A. 縱波", "B. 橫波", "C. 機械波", "D. 駐波"],
+          hint: "只有垂直於傳播方向的振動才能被偏振片過濾。",
+          exp: "只有<span class='kw'>橫波</span>才能產生<span class='kw'>偏振現象</span>。"
+        },
+        ans: 1
+      }
+    ],
+    [
+      {
+        en: {
+          q: "1. A sonar pulse reaches a seabed $150\\text{ m}$ below ($v = 1500\\text{ m s}^{-1}$). What is the <span class='kw'>echo time $t$</span>?",
+          opts: ["A. $0.10\\text{ s}$", "B. $0.20\\text{ s}$", "C. $0.40\\text{ s}$", "D. $1.00\\text{ s}$"],
+          hint: "Use round-trip distance $2d = vt$ in Lab 9.",
+          exp: "<span class='kw'>$t = \\frac{2d}{v} = \\frac{2(150)}{1500} = 0.20\\text{ s}$</span>."
+        },
+        zh: {
+          q: "1. 聲納脈衝射向 $150\\text{ m}$ 深的海床（$v = 1500\\text{ m s}^{-1}$），求<span class='kw'>回聲時間 $t$</span>。",
+          opts: ["A. $0.10\\text{ s}$", "B. $0.20\\text{ s}$", "C. $0.40\\text{ s}$", "D. $1.00\\text{ s}$"],
+          hint: "利用來回距離公式 $2d = vt$ 計算。",
+          exp: "<span class='kw'>$t = \\frac{2d}{v} = \\frac{2(150)}{1500} = 0.20\\text{ s}$</span>。"
+        },
+        ans: 1
+      },
+      {
+        en: {
+          q: "2. Why is <span class='kw'>ultrasound ($f > 20\\text{ kHz}$)</span> preferred over audible sound in medical scanning?",
+          opts: ["A. Travels much faster", "B. Shorter $\\lambda$ reduces diffraction and improves resolution", "C. It is an EM wave", "D. Never reflects"],
+          hint: "Compare diffraction for short vs. long $\\lambda$.",
+          exp: "Shorter $\\lambda$ <span class='kw'>reduces diffraction</span> around small organs, giving <span class='kw'>higher spatial resolution</span>."
+        },
+        zh: {
+          q: "2. 醫學掃描選用<span class='kw'>超聲波（$f > 20\\text{ kHz}$）</span>而非可聽聲波的原因是：",
+          opts: ["A. 傳播速度大得多", "B. 波長較短，繞射較弱且解像度較高", "C. 屬於電磁波", "D. 不會產生反射"],
+          hint: "比較短波長與長波長的繞射程度。",
+          exp: "超聲波波長較短，能<span class='kw'>減少繞射效應</span>並提供<span class='kw'>更高的空間解像度</span>。"
+        },
+        ans: 1
+      },
+      {
+        en: {
+          q: "3. On a CRO with time-base <span class='kw'>$50\\text{ ms div}^{-1}$</span>, the echo pulse is $3.2\\text{ div}$ after the emitted pulse. Find $t$.",
+          opts: ["A. $0.08\\text{ s}$", "B. $0.16\\text{ s}$", "C. $0.32\\text{ s}$", "D. $1.60\\text{ s}$"],
+          hint: "Multiply $3.2$ by $50\\text{ ms} = 0.050\\text{ s}$.",
+          exp: "<span class='kw'>$t = 3.2 \\times 50\\text{ ms} = 160\\text{ ms} = 0.16\\text{ s}$</span>."
+        },
+        zh: {
+          q: "3. 示波器（CRO）時基設為 <span class='kw'>$50\\text{ ms div}^{-1}$</span>，回聲脈衝在發射脈衝後 $3.2\\text{ 格}$ 出現，求回聲時間 $t$。",
+          opts: ["A. $0.08\\text{ s}$", "B. $0.16\\text{ s}$", "C. $0.32\\text{ s}$", "D. $1.60\\text{ s}$"],
+          hint: "將 $3.2$ 乘以 $50\\text{ ms} = 0.050\\text{ s}$。",
+          exp: "<span class='kw'>$t = 3.2 \\times 50\\text{ ms} = 160\\text{ ms} = 0.16\\text{ s}$</span>。"
+        },
+        ans: 1
+      }
+    ]
+  ];
+
+  const gradedItems = [
+    {
+      level: 'lvl1',
+      svg: `<svg viewBox="0 0 420 120"><line x1="20" y1="60" x2="400" y2="60" stroke="#94a3b8" stroke-width="1.5"/><path d="M 30 60 Q 75 10, 120 60 T 210 60 T 300 60 T 390 60" fill="none" stroke="#1d4ed8" stroke-width="2.5"/><circle cx="75" cy="35" r="5" fill="#dc2626"/><text x="70" y="23" font-size="12" fill="#dc2626">P</text><circle cx="165" cy="85" r="5" fill="#0d9488"/><text x="160" y="106" font-size="12" fill="#0d9488">Q</text><text x="95" y="114" font-size="11">λ = 0.80 m</text><text x="305" y="20" font-size="11" fill="#1d4ed8">v = 4.0 m/s →</text></svg>`,
+      en: {
+        tag: "Level 1 · Foundation Example",
+        title: "Progressive Wave Graphs & Particle Velocity",
+        prompt: "A <span class='kw'>transverse wave</span> of $\\lambda = 0.80\\text{ m}$ travels right at $v = 4.0\\text{ m s}^{-1}$.<br>(a) Find the <span class='kw'>frequency $f$</span> and <span class='kw'>period $T$</span>. (2 marks)<br>(b) State the instantaneous motion of crest $P$ and trough $Q$. (2 marks)",
+        hint: "Use $v = f\\lambda$ and $T = 1/f$. Turning points (crests/troughs) have zero instantaneous velocity.",
+        sol: "(a) $f = \\frac{v}{\\lambda} = \\frac{4.0}{0.80} =$ <span class='kw'>$5.0\\text{ Hz}$</span> <span class='mark-tag'>1M+1A</span>; $T = \\frac{1}{5.0} =$ <span class='kw'>$0.20\\text{ s}$</span>.<br>(b) Both $P$ and $Q$ are at extreme turning points, so both are <span class='kw'>momentarily at rest ($v = 0$)</span>. <span class='mark-tag'>1A+1A</span>"
+      },
+      zh: {
+        tag: "第一級 · 基礎範例",
+        title: "行進波波形圖與質點速度",
+        prompt: "一列波長 $\\lambda = 0.80\\text{ m}$ 的<span class='kw'>橫波</span>以 $v = 4.0\\text{ m s}^{-1}$ 向右傳播。<br>(a) 求波的<span class='kw'>頻率 $f$</span> 及<span class='kw'>週期 $T$</span>。(2 分)<br>(b) 寫出波峰 $P$ 與波谷 $Q$ 的瞬時運動狀態。(2 分)",
+        hint: "利用 $v = f\\lambda$ 及 $T = 1/f$。波峰和波谷均為轉向點。",
+        sol: "(a) $f = \\frac{v}{\\lambda} = \\frac{4.0}{0.80} =$ <span class='kw'>$5.0\\text{ Hz}$</span> <span class='mark-tag'>1M+1A</span>；$T = \\frac{1}{5.0} =$ <span class='kw'>$0.20\\text{ s}$</span>。<br>(b) $P$ 與 $Q$ 均處於最大位移轉向點，故兩者皆<span class='kw'>瞬時靜止（$v = 0$）</span>。<span class='mark-tag'>1A+1A</span>"
+      }
+    },
+    {
+      level: 'lvl2',
+      svg: `<svg viewBox="0 0 420 130"><circle cx="60" cy="35" r="5" fill="#1d4ed8"/><text x="38" y="39" font-size="12">S₁</text><circle cx="60" cy="95" r="5" fill="#1d4ed8"/><text x="38" y="99" font-size="12">S₂</text><circle cx="340" cy="28" r="5" fill="#dc2626"/><text x="348" y="32" font-size="12">P</text><line x1="60" y1="35" x2="340" y2="28" stroke="#475569" stroke-dasharray="4"/><line x1="60" y1="95" x2="340" y2="28" stroke="#475569" stroke-dasharray="4"/><text x="175" y="24" font-size="11">S₁P = 24.0 cm</text><text x="175" y="80" font-size="11">S₂P = 28.5 cm</text></svg>`,
+      en: {
+        tag: "Level 2 · Intermediate Exercise",
+        title: "Two-Source Coherent Interference Geometry",
+        prompt: "Two dippers $S_1, S_2$ vibrate <span class='kw'>in phase</span> at $10\\text{ Hz}$ ($v = 30\\text{ cm s}^{-1}$). At $P$, $S_1P = 24.0\\text{ cm}$ and $S_2P = 28.5\\text{ cm}$.<br>(a) Calculate the wavelength $\\lambda$. (2 marks)<br>(b) Deduce the type of interference at $P$. (2 marks)",
+        hint: "Compute $\\lambda = v/f$ and express $\\Delta = |S_2P - S_1P|$ in terms of $\\lambda$.",
+        sol: "(a) $\\lambda = \\frac{30}{10} =$ <span class='kw'>$3.0\\text{ cm}$</span>. <span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>Path difference $\\Delta = 28.5 - 24.0 = 4.5\\text{ cm} = 1.5\\lambda$</span>. Since $\\Delta = (n + \\tfrac{1}{2})\\lambda$, <span class='kw'>destructive interference</span> occurs at $P$. <span class='mark-tag'>1M+1A</span>"
+      },
+      zh: {
+        tag: "第二級 · 進階練習",
+        title: "雙相干波源干涉幾何計算",
+        prompt: "兩個振源 $S_1, S_2$ 以 $10\\text{ Hz}$ <span class='kw'>同相</span>振動（水波速率 $v = 30\\text{ cm s}^{-1}$）。已知 $S_1P = 24.0\\text{ cm}$ 及 $S_2P = 28.5\\text{ cm}$。<br>(a) 計算波長 $\\lambda$。(2 分)<br>(b) 推斷 $P$ 點發生哪種干涉。(2 分)",
+        hint: "先求 $\\lambda = v/f$，再將程差 $\\Delta = |S_2P - S_1P|$ 化為 $\\lambda$ 的倍數。",
+        sol: "(a) $\\lambda = \\frac{30}{10} =$ <span class='kw'>$3.0\\text{ cm}$</span>。<span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>程差 $\\Delta = 28.5 - 24.0 = 4.5\\text{ cm} = 1.5\\lambda$</span>。由於 $\\Delta = (n + \\tfrac{1}{2})\\lambda$，$P$ 點發生<span class='kw'>相消干涉</span>。<span class='mark-tag'>1M+1A</span>"
+      }
+    },
+    {
+      level: 'lvl3',
+      svg: `<svg viewBox="0 0 420 130"><line x1="110" y1="15" x2="110" y2="115" stroke="#0f172a" stroke-width="3" stroke-dasharray="6,3"/><line x1="350" y1="15" x2="350" y2="115" stroke="#334155" stroke-width="4"/><line x1="20" y1="65" x2="350" y2="65" stroke="#ef4444" stroke-width="2"/><line x1="110" y1="65" x2="350" y2="22" stroke="#ef4444" stroke-width="1.5"/><text x="180" y="42" font-size="11">θ₁</text><text x="210" y="78" font-size="11">D = 1.50 m</text></svg>`,
+      en: {
+        tag: "Level 3 · Advanced Synthesis Exercise",
+        title: "Diffraction Grating & Total Bright Fringes",
+        prompt: "Laser light ($\\lambda = 600\\text{ nm}$) hits a grating with <span class='kw'>$500\\text{ lines mm}^{-1}$</span> normally.<br>(a) Find grating spacing $d$ and the 1st-order angle $\\theta_1$. (3 marks)<br>(b) Determine the <span class='kw'>highest order $n_{\\max}$</span> and the <span class='kw'>total number of bright fringes</span>. (3 marks)",
+        hint: "Convert $500\\text{ lines mm}^{-1}$ to $d = 2.0 \\times 10^{-6}\\text{ m}$. Total fringes $= 2n_{\\max} + 1$.",
+        sol: "(a) <span class='kw'>$d = \\frac{10^{-3}}{500} = 2.0 \\times 10^{-6}\\text{ m}$</span> <span class='mark-tag'>1M</span>; $\\sin\\theta_1 = \\frac{600 \\times 10^{-9}}{2.0 \\times 10^{-6}} = 0.30 \\implies \\theta_1 =$ <span class='kw'>$17.5^\\circ$</span>. <span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>$n_{\\max} = \\lfloor 3.33 \\rfloor = 3$</span> <span class='mark-tag'>1M+1A</span>; total bright fringes $= 2(3) + 1 =$ <span class='kw'>$7$</span>. <span class='mark-tag'>1A</span>"
+      },
+      zh: {
+        tag: "第三級 · 高階綜合練習",
+        title: "衍射光柵與亮紋總數計算",
+        prompt: "波長 $\\lambda = 600\\text{ nm}$ 的激光垂直射向每毫米 <span class='kw'>$500$ 條線</span>的衍射光柵。<br>(a) 求光柵間距 $d$ 及第一級衍射角 $\\theta_1$。(3 分)<br>(b) 求<span class='kw'>最高可見級數 $n_{\\max}$</span> 及屏幕上的<span class='kw'>亮紋總數</span>。(3 分)",
+        hint: "先換算 $d = 2.0 \\times 10^{-6}\\text{ m}$。亮紋總數 $= 2n_{\\max} + 1$。",
+        sol: "(a) <span class='kw'>$d = \\frac{10^{-3}}{500} = 2.0 \\times 10^{-6}\\text{ m}$</span> <span class='mark-tag'>1M</span>；$\\sin\\theta_1 = \\frac{600 \\times 10^{-9}}{2.0 \\times 10^{-6}} = 0.30 \\implies \\theta_1 =$ <span class='kw'>$17.5^\\circ$</span>。<span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>$n_{\\max} = \\lfloor 3.33 \\rfloor = 3$</span> <span class='mark-tag'>1M+1A</span>；亮紋總數 $= 2(3) + 1 =$ <span class='kw'>$7$ 條</span>。<span class='mark-tag'>1A</span>"
+      }
+    }
+  ];
+
+  const rawPastPapers = [
+    [2012, '1A', 'Q14', 'Progressive Wave Graph', '行進波波形圖',
+      `<svg viewBox="0 0 360 90"><line x1="20" y1="45" x2="340" y2="45" stroke="#94a3b8"/><path d="M 30 45 Q 65 10, 100 45 T 170 45 T 240 45 T 310 45" fill="none" stroke="#1d4ed8" stroke-width="2"/><circle cx="100" cy="45" r="4" fill="#dc2626"/><text x="96" y="36" font-size="11">X</text><circle cx="170" cy="45" r="4" fill="#0d9488"/><text x="166" y="36" font-size="11">Y</text></svg>`,
+      "A transverse wave travels right. Particles $X$ and $Y$ are separated by <span class='kw'>$\\lambda/2$</span>. Which statement is correct?",
+      "一列橫波向右傳播，質點 $X$ 與 $Y$ 相距 <span class='kw'>$\\lambda/2$</span>。下列哪項正確？",
+      ["A. $X$ and $Y$ move in the same direction", "B. $X$ moves upwards while $Y$ moves downwards", "C. Both are momentarily at rest", "D. $X$ has maximum acceleration"],
+      ["A. $X$ 與 $Y$ 向同一方向運動", "B. $X$ 向上運動而 $Y$ 向下運動", "C. 兩者均瞬時靜止", "D. $X$ 具有最大加速度"],
+      1,
+      "Particles separated by $\\lambda/2$ are always $\\pi\\text{ rad}$ out of phase.",
+      "相距 $\\lambda/2$ 的質點永遠反相振動。",
+      "<strong>Answer: B.</strong> Shifting the curve slightly right lifts $X$ <span class='kw'>upwards</span> and pushes $Y$ <span class='kw'>downwards</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong>將波形微微向右平移，$X$ <span class='kw'>向上</span>移動而 $Y$ <span class='kw'>向下</span>移動。<span class='mark-tag'>1A</span>"
+    ],
+    [2012, '1B', 'Q6', 'Sound Echo & CRO', '聲波回聲與示波器',
+      `<svg viewBox="0 0 360 90"><rect x="30" y="25" width="35" height="40" fill="#dbeafe" stroke="#1d4ed8"/><line x1="310" y1="10" x2="310" y2="80" stroke="#0f172a" stroke-width="4"/><line x1="65" y1="45" x2="310" y2="45" stroke="#0d9488" stroke-dasharray="4"/><text x="150" y="38" font-size="11">d = 68 m</text></svg>`,
+      "A student claps $68\\text{ m}$ in front of a cliff ($v = 340\\text{ m s}^{-1}$).<br>(a) Calculate the <span class='kw'>echo delay time $t$</span>. (2 marks)<br>(b) Explain why a clapper placed $10\\text{ m}$ from the wall produces no distinct echo. (1 mark)",
+      "一名學生在距離峭壁 $68\\text{ m}$ 處拍手（$v = 340\\text{ m s}^{-1}$）。<br>(a) 計算<span class='kw'>回聲延遲時間 $t$</span>。(2 分)<br>(b) 解釋為何在距離牆壁 $10\\text{ m}$ 處拍手聽不到清晰回聲。(1 分)",
+      null, null, 0,
+      "Echo travels a round-trip distance $2d = 136\\text{ m}$. Human ear requires $\\ge 0.1\\text{ s}$ separation.",
+      "回聲須走過來回距離 $2d = 136\\text{ m}$。人耳分辨回聲需至少 $0.1\\text{ s}$ 間隔。",
+      "(a) <span class='kw'>$t = \\frac{2(68)}{340} = 0.40\\text{ s}$</span>. <span class='mark-tag'>1M+1A</span><br>(b) Echo arrives in $0.059\\text{ s} < 0.1\\text{ s}$, overlapping with the original sound. <span class='mark-tag'>1A</span>",
+      "(a) <span class='kw'>$t = \\frac{2(68)}{340} = 0.40\\text{ s}$</span>。<span class='mark-tag'>1M+1A</span><br>(b) 回聲僅需 $0.059\\text{ s} < 0.1\\text{ s}$ 便返回，與原聲重疊。<span class='mark-tag'>1A</span>"
+    ],
+    [2013, '1A', 'Q15', 'Ripple Tank Refraction', '水波槽折射',
+      `<svg viewBox="0 0 360 90"><line x1="180" y1="10" x2="180" y2="80" stroke="#0f172a" stroke-width="2"/><text x="65" y="25" font-size="11">Deep (λ₁=4 cm)</text><text x="210" y="25" font-size="11">Shallow (λ₂=2 cm)</text></svg>`,
+      "Water ripples enter shallow water where wavelength halves from $4.0\\text{ cm}$ to $2.0\\text{ cm}$. What happens to the <span class='kw'>frequency $f$</span>?",
+      "水波進入淺水區，波長由 $4.0\\text{ cm}$ 減半至 $2.0\\text{ cm}$。問波的<span class='kw'>頻率 $f$</span> 如何變化？",
+      ["A. Doubles", "B. Halves", "C. Remains unchanged", "D. Quadruples"],
+      ["A. 增至兩倍", "B. 減半", "C. 維持不變", "D. 增至四倍"],
+      2,
+      "Frequency is determined solely by the vibrator.",
+      "頻率僅由波源決定。",
+      "<strong>Answer: C.</strong> <span class='kw'>Frequency $f$ remains unchanged</span> across any boundary. <span class='mark-tag'>1A</span>",
+      "<strong>答案：C。</strong>水波跨越邊界時<span class='kw'>頻率 $f$ 維持不變</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2013, '1B', 'Q6', 'Refraction & Critical Angle', '折射與臨界角',
+      `<svg viewBox="0 0 360 100"><path d="M 100 55 A 75 75 0 0 1 250 55 Z" fill="#dbeafe" stroke="#1d4ed8"/><line x1="175" y1="10" x2="175" y2="90" stroke="#94a3b8" stroke-dasharray="4"/><line x1="125" y1="15" x2="175" y2="55" stroke="#dc2626" stroke-width="2"/><text x="152" y="30" font-size="11">45°</text></svg>`,
+      "Light inside a semicircular glass block ($n = 1.52$) strikes the flat face at <span class='kw'>$45^\\circ$</span>.<br>(a) Find the <span class='kw'>critical angle $\\theta_c$</span>. (2 marks)<br>(b) State what happens at the flat face. (2 marks)",
+      "光線在半圓形玻璃磚（$n = 1.52$）內以 <span class='kw'>$45^\\circ$</span> 射向平面。<br>(a) 求<span class='kw'>臨界角 $\\theta_c$</span>。(2 分)<br>(b) 說明光線在平面的現象。(2 分)",
+      null, null, 0,
+      "Compare $45^\\circ$ with $\\theta_c = \\arcsin(1/1.52)$.",
+      "比較 $45^\\circ$ 與 $\\theta_c = \\arcsin(1/1.52)$。",
+      "(a) $\\sin\\theta_c = \\frac{1}{1.52} \\implies \\theta_c =$ <span class='kw'>$41.1^\\circ$</span>. <span class='mark-tag'>1M+1A</span><br>(b) Since $i = 45^\\circ > \\theta_c$ and $n_1 > n_2$, <span class='kw'>total internal reflection</span> occurs. <span class='mark-tag'>1C+1A</span>",
+      "(a) $\\sin\\theta_c = \\frac{1}{1.52} \\implies \\theta_c =$ <span class='kw'>$41.1^\\circ$</span>。<span class='mark-tag'>1M+1A</span><br>(b) 因 $i = 45^\\circ > \\theta_c$ 且 $n_1 > n_2$，發生<span class='kw'>全內反射</span>。<span class='mark-tag'>1C+1A</span>"
+    ],
+    [2014, '1A', 'Q16', 'Stationary Wave Harmonics', '駐波諧波',
+      `<svg viewBox="0 0 360 90"><path d="M 30 45 Q 85 10, 140 45 Q 195 80, 250 45 Q 305 10, 340 45" fill="none" stroke="#1d4ed8" stroke-width="2"/><text x="160" y="85" font-size="11">L = 0.90 m</text></svg>`,
+      "A stationary wave with <span class='kw'>3 loops</span> forms on a $0.90\\text{ m}$ string at $60\\text{ Hz}$. Find wave speed $v$.",
+      "$0.90\\text{ m}$ 長弦線以 $60\\text{ Hz}$ 振動形成 <span class='kw'>$3$ 個波腹環</span>，求波速 $v$。",
+      ["A. $18\\text{ m s}^{-1}$", "B. $36\\text{ m s}^{-1}$", "C. $54\\text{ m s}^{-1}$", "D. $108\\text{ m s}^{-1}$"],
+      ["A. $18\\text{ m s}^{-1}$", "B. $36\\text{ m s}^{-1}$", "C. $54\\text{ m s}^{-1}$", "D. $108\\text{ m s}^{-1}$"],
+      1,
+      "3 loops $= 1.5\\lambda = 0.90\\text{ m}$.",
+      "$3$ 個波腹環 $= 1.5\\lambda = 0.90\\text{ m}$。",
+      "<strong>Answer: B.</strong> <span class='kw'>$\\lambda = 0.60\\text{ m}$</span>; $v = 60 \\times 0.60 =$ <span class='kw'>$36\\text{ m s}^{-1}$</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong><span class='kw'>$\\lambda = 0.60\\text{ m}$</span>；$v = 60 \\times 0.60 =$ <span class='kw'>$36\\text{ m s}^{-1}$</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2014, '1B', 'Q7', 'Two-Source Interference', '雙波源干涉',
+      `<svg viewBox="0 0 360 95"><circle cx="50" cy="30" r="4" fill="#1d4ed8"/><circle cx="50" cy="65" r="4" fill="#1d4ed8"/><circle cx="310" cy="48" r="4" fill="#dc2626"/><text x="318" y="51" font-size="11">O (Central Max)</text></svg>`,
+      "Two coherent dippers $S_1, S_2$ oscillate <span class='kw'>in phase</span> ($\\lambda = 2.0\\text{ cm}$). Point $Q$ has $S_1Q = 15.0\\text{ cm}$ and $S_2Q = 19.0\\text{ cm}$.<br>(a) State whether $Q$ is a constructive or destructive point. (2 marks)<br>(b) Explain what happens at $Q$ if $S_2$ is switched to <span class='kw'>anti-phase</span>. (2 marks)",
+      "兩個相干振源 $S_1, S_2$ <span class='kw'>同相</span>振動（$\\lambda = 2.0\\text{ cm}$），已知 $S_1Q = 15.0\\text{ cm}$ 及 $S_2Q = 19.0\\text{ cm}$。<br>(a) 指出 $Q$ 為相長或相消干涉點。(2 分)<br>(b) 若 $S_2$ 改為<span class='kw'>反相</span>振動，解釋 $Q$ 點的變化。(2 分)",
+      null, null, 0,
+      "$\\Delta = 4.0\\text{ cm} = 2\\lambda$.",
+      "程差 $\\Delta = 4.0\\text{ cm} = 2\\lambda$。",
+      "(a) <span class='kw'>$\\Delta = 4.0\\text{ cm} = 2\\lambda$</span> $\\implies$ <span class='kw'>constructive interference</span>. <span class='mark-tag'>1M+1A</span><br>(b) With <span class='kw'>anti-phase</span> sources, $\\Delta = 2\\lambda$ produces <span class='kw'>destructive interference</span>. <span class='mark-tag'>1C+1A</span>",
+      "(a) <span class='kw'>$\\Delta = 4.0\\text{ cm} = 2\\lambda$</span> $\\implies$ <span class='kw'>相長干涉</span>。<span class='mark-tag'>1M+1A</span><br>(b) 改為<span class='kw'>反相</span>後，$\\Delta = 2\\lambda$ 變為<span class='kw'>相消干涉</span>。<span class='mark-tag'>1C+1A</span>"
+    ],
+    [2015, '1A', 'Q15', 'EM Spectrum Order', '電磁波譜排列',
+      `<svg viewBox="0 0 360 75"><rect x="25" y="20" width="310" height="32" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="45" y="40" font-size="11">Radio → Microwave → IR → Visible → UV → X-ray → γ</text></svg>`,
+      "Which list arranges electromagnetic waves in <span class='kw'>increasing order of frequency</span>?",
+      "下列哪項按<span class='kw'>頻率遞增</span>排列電磁波？",
+      ["A. UV, Visible, IR", "B. Microwave, IR, UV", "C. X-ray, UV, Visible", "D. Gamma, X-ray, Radio"],
+      ["A. 紫外線、可見光、紅外線", "B. 微波、紅外線、紫外線", "C. X 射線、紫外線、可見光", "D. 伽瑪射線、X 射線、無線電波"],
+      1,
+      "Frequency increases from Radio to Gamma.",
+      "頻率由無線電波向伽瑪射線方向遞增。",
+      "<strong>Answer: B.</strong> <span class='kw'>Microwave &lt; IR &lt; UV</span> in frequency. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong>頻率順序為 <span class='kw'>微波 &lt; 紅外線 &lt; 紫外線</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2015, '1B', 'Q7', 'Young’s Double Slit', '楊氏雙縫干涉',
+      `<svg viewBox="0 0 360 95"><line x1="60" y1="15" x2="60" y2="80" stroke="#0f172a" stroke-width="3" stroke-dasharray="18,6"/><line x1="310" y1="15" x2="310" y2="80" stroke="#334155" stroke-width="3"/><text x="165" y="88" font-size="11">D = 2.0 m</text></svg>`,
+      "In a double-slit setup ($a = 0.30\\text{ mm}$, $D = 2.0\\text{ m}$), <span class='kw'>6 bright fringes</span> span $22.0\\text{ mm}$.<br>(a) Find the <span class='kw'>fringe separation $\\Delta y$</span>. (1 mark)<br>(b) Calculate the wavelength $\\lambda$. (2 marks)",
+      "雙縫實驗中（$a = 0.30\\text{ mm}$，$D = 2.0\\text{ m}$），<span class='kw'>$6$ 條亮紋</span>跨度為 $22.0\\text{ mm}$。<br>(a) 求<span class='kw'>條紋間距 $\\Delta y$</span>。(1 分)<br>(b) 計算激光波長 $\\lambda$。(2 分)",
+      null, null, 0,
+      "6 bright fringes have $6 - 1 = 5$ intervals.",
+      "$6$ 條亮紋之間共有 $6 - 1 = 5$ 個間距。",
+      "(a) <span class='kw'>$\\Delta y = \\frac{22.0}{5} = 4.40\\text{ mm}$</span>. <span class='mark-tag'>1A</span><br>(b) $\\lambda = \\frac{a\\Delta y}{D} = \\frac{(0.30 \\times 10^{-3})(4.40 \\times 10^{-3})}{2.0} =$ <span class='kw'>$660\\text{ nm}$</span>. <span class='mark-tag'>1M+1A</span>",
+      "(a) <span class='kw'>$\\Delta y = \\frac{22.0}{5} = 4.40\\text{ mm}$</span>。<span class='mark-tag'>1A</span><br>(b) $\\lambda = \\frac{a\\Delta y}{D} = \\frac{(0.30 \\times 10^{-3})(4.40 \\times 10^{-3})}{2.0} =$ <span class='kw'>$660\\text{ nm}$</span>。<span class='mark-tag'>1M+1A</span>"
+    ],
+    [2016, '1A', 'Q14', 'Polarization & Transverse Nature', '偏振與橫波性質',
+      `<svg viewBox="0 0 360 80"><rect x="110" y="15" width="10" height="50" fill="#cbd5e1" stroke="#0f172a"/><rect x="220" y="15" width="10" height="50" fill="#cbd5e1" stroke="#0f172a"/><line x1="30" y1="40" x2="320" y2="40" stroke="#ef4444" stroke-width="2"/></svg>`,
+      "Which wave <span class='kw'>CANNOT</span> be polarized?",
+      "下列哪種波<span class='kw'>不能</span>被偏振？",
+      ["A. Microwaves", "B. Visible light", "C. Ultrasound in air", "D. X-rays"],
+      ["A. 微波", "B. 可見光", "C. 空氣中的超聲波", "D. X 射線"],
+      2,
+      "Sound/ultrasound in air is longitudinal.",
+      "空氣中的聲波／超聲波屬於縱波。",
+      "<strong>Answer: C.</strong> <span class='kw'>Ultrasound in air is a longitudinal wave</span> and cannot be polarized. <span class='mark-tag'>1A</span>",
+      "<strong>答案：C。</strong><span class='kw'>空氣中的超聲波為縱波</span>，不能產生偏振。<span class='mark-tag'>1A</span>"
+    ],
+    [2016, '1B', 'Q6', 'Single-Slit Diffraction & Ripple Tank', '單縫繞射與水波槽',
+      `<svg viewBox="0 0 360 95"><rect x="150" y="10" width="8" height="30" fill="#0f172a"/><rect x="150" y="55" width="8" height="30" fill="#0f172a"/><line x1="60" y1="15" x2="60" y2="80" stroke="#1d4ed8" stroke-width="2"/><line x1="95" y1="15" x2="95" y2="80" stroke="#1d4ed8" stroke-width="2"/></svg>`,
+      "Plane water ripples ($f = 8.0\\text{ Hz}$, $v = 24\\text{ cm s}^{-1}$) pass through a $3.5\\text{ cm}$ gap.<br>(a) Find $\\lambda$ and explain why <span class='kw'>strong diffraction</span> occurs. (2 marks)<br>(b) State two changes if the gap is widened to $12\\text{ cm}$. (2 marks)",
+      "平面水波（$f = 8.0\\text{ Hz}$，$v = 24\\text{ cm s}^{-1}$）通過 $3.5\\text{ cm}$ 狹縫。<br>(a) 求 $\\lambda$ 並解釋為何出現<span class='kw'>明顯繞射</span>。(2 分)<br>(b) 若狹縫擴闊至 $12\\text{ cm}$，寫出兩項變化。(2 分)",
+      null, null, 0,
+      "$\\lambda = 24 / 8.0 = 3.0\\text{ cm} \\approx w$.",
+      "$\\lambda = 24 / 8.0 = 3.0\\text{ cm} \\approx w$。",
+      "(a) <span class='kw'>$\\lambda = 3.0\\text{ cm}$</span>; since <span class='kw'>$w \\approx \\lambda$</span>, strong semicircular diffraction occurs. <span class='mark-tag'>1M+1A</span><br>(b) Diffraction becomes <span class='kw'>less pronounced (narrower spreading)</span> and more wave energy passes through. <span class='mark-tag'>1A+1A</span>",
+      "(a) <span class='kw'>$\\lambda = 3.0\\text{ cm}$</span>；因 <span class='kw'>$w \\approx \\lambda$</span>，故出現明顯半圓形繞射。<span class='mark-tag'>1M+1A</span><br>(b) 繞射變得<span class='kw'>較不明顯（擴散角變窄）</span>，且更多波能量通過狹縫。<span class='mark-tag'>1A+1A</span>"
+    ],
+    [2017, '1A', 'Q15', 'Fixed-End Pulse Reflection', '固定端脈衝反射',
+      `<svg viewBox="0 0 360 80"><line x1="30" y1="55" x2="310" y2="55" stroke="#94a3b8"/><path d="M 90 55 Q 120 15, 150 55" fill="none" stroke="#1d4ed8" stroke-width="2.5"/><line x1="310" y1="15" x2="310" y2="70" stroke="#0f172a" stroke-width="4"/></svg>`,
+      "An upright pulse moves toward a <span class='kw'>rigid fixed wall</span>. After reflection, the pulse is:",
+      "一個正立脈衝射向<span class='kw'>剛性固定牆壁</span>，反射後的脈衝為：",
+      ["A. Upright and faster", "B. Inverted with same speed", "C. Upright with half amplitude", "D. Inverted and slower"],
+      ["A. 正立且較快", "B. 倒立且波速相同", "C. 正立且振幅減半", "D. 倒立且較慢"],
+      1,
+      "Fixed end inverts the pulse ($\\pi$ phase shift) while medium speed $v$ stays unchanged.",
+      "固定端使脈衝倒立（$\\pi$ 相位改變），而同一弦線波速 $v$ 不變。",
+      "<strong>Answer: B.</strong> The reflected pulse is <span class='kw'>inverted</span> and travels at the <span class='kw'>same speed</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong>反射脈衝<span class='kw'>倒立</span>且以<span class='kw'>相同波速</span>傳播。<span class='mark-tag'>1A</span>"
+    ],
+    [2017, '1B', 'Q6', 'Diffraction Grating Lines/mm', '衍射光柵線密度計算',
+      `<svg viewBox="0 0 360 95"><line x1="85" y1="15" x2="85" y2="85" stroke="#0f172a" stroke-width="3" stroke-dasharray="4"/><line x1="85" y1="50" x2="320" y2="50" stroke="#64748b"/><line x1="85" y1="50" x2="305" y2="18" stroke="#16a34a" stroke-width="2"/><text x="170" y="42" font-size="11">θ₂ = 38.0°</text></svg>`,
+      "Green light ($\\lambda = 520\\text{ nm}$) forms a <span class='kw'>2nd-order maximum</span> at $\\theta_2 = 38.0^\\circ$. Calculate the number of <span class='kw'>lines per mm</span> of the grating. (3 marks)",
+      "綠光（$\\lambda = 520\\text{ nm}$）在 $\\theta_2 = 38.0^\\circ$ 處形成<span class='kw'>第二級主極大</span>。求光柵<span class='kw'>每毫米的線數</span>。(3 分)",
+      null, null, 0,
+      "Use $d\\sin 38.0^\\circ = 2(520 \\times 10^{-9})$ and $N = 10^{-3}/d$.",
+      "利用 $d\\sin 38.0^\\circ = 2(520 \\times 10^{-9})$ 及 $N = 10^{-3}/d$。",
+      "$d = \\frac{2 \\times 520 \\times 10^{-9}}{\\sin 38.0^\\circ} = 1.689 \\times 10^{-6}\\text{ m}$ <span class='mark-tag'>1M+1A</span>; lines per mm $= \\frac{10^{-3}}{d} =$ <span class='kw'>$592\\text{ mm}^{-1}$</span>. <span class='mark-tag'>1A</span>",
+      "$d = \\frac{2 \\times 520 \\times 10^{-9}}{\\sin 38.0^\\circ} = 1.689 \\times 10^{-6}\\text{ m}$ <span class='mark-tag'>1M+1A</span>；每毫米線數 $= \\frac{10^{-3}}{d} =$ <span class='kw'>$592\\text{ mm}^{-1}$</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2018, '1A', 'Q17', 'Malus’s Law Polarizers', '馬呂斯定律偏振片',
+      `<svg viewBox="0 0 360 80"><rect x="110" y="15" width="10" height="50" fill="#cbd5e1" stroke="#0f172a"/><rect x="220" y="15" width="10" height="50" fill="#cbd5e1" stroke="#0f172a"/><text x="95" y="75" font-size="11">P₁ (0°)</text><text x="205" y="75" font-size="11">P₂ (45°)</text></svg>`,
+      "Unpolarized light ($I_0$) passes through two ideal polarizers at <span class='kw'>$45^\\circ$</span>. What is the emergent intensity?",
+      "強度為 $I_0$ 的非偏振光通過夾角為 <span class='kw'>$45^\\circ$</span> 的兩塊理想偏振片後，出射光強是多少？",
+      ["A. $0.50\\,I_0$", "B. $0.25\\,I_0$", "C. $0.71\\,I_0$", "D. $0.125\\,I_0$"],
+      ["A. $0.50\\,I_0$", "B. $0.25\\,I_0$", "C. $0.71\\,I_0$", "D. $0.125\\,I_0$"],
+      1,
+      "$I = (0.5\\,I_0)\\cos^2 45^\\circ$.",
+      "$I = (0.5\\,I_0)\\cos^2 45^\\circ$。",
+      "<strong>Answer: B.</strong> <span class='kw'>$I = 0.5\\,I_0 \\times (\\frac{1}{\\sqrt{2}})^2 = 0.25\\,I_0$</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong><span class='kw'>$I = 0.5\\,I_0 \\times (\\frac{1}{\\sqrt{2}})^2 = 0.25\\,I_0$</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2018, '1B', 'Q7', 'Three-Polaroid Paradox', '三片偏振片透光問題',
+      `<svg viewBox="0 0 360 80"><rect x="80" y="15" width="10" height="50" fill="#cbd5e1" stroke="#0f172a"/><rect x="175" y="15" width="10" height="50" fill="#fde68a" stroke="#d97706"/><rect x="270" y="15" width="10" height="50" fill="#cbd5e1" stroke="#0f172a"/><text x="72" y="75" font-size="10">0°</text><text x="167" y="75" font-size="10">45°</text><text x="262" y="75" font-size="10">90°</text></svg>`,
+      "Two polarizers $P_1$ ($0^\\circ$) and $P_3$ ($90^\\circ$) block unpolarized light ($I_0$). A middle polarizer $P_2$ at <span class='kw'>$45^\\circ$</span> is inserted.<br>(a) Calculate the emergent intensity in terms of $I_0$. (3 marks)<br>(b) Explain why light can now pass through. (1 mark)",
+      "兩塊正交偏振片 $P_1$（$0^\\circ$）與 $P_3$（$90^\\circ$）阻擋了非偏振光 $I_0$。現於中間插入夾角為 <span class='kw'>$45^\\circ$</span> 的偏振片 $P_2$。<br>(a) 以 $I_0$ 表示出射光強。(3 分)<br>(b) 解釋為何現在有光線透射。(1 分)",
+      null, null, 0,
+      "Apply Malus's Law twice: $0^\\circ \\rightarrow 45^\\circ$, then $45^\\circ \\rightarrow 90^\\circ$.",
+      "兩次應用馬呂斯定律：$0^\\circ \\rightarrow 45^\\circ$，再由 $45^\\circ \\rightarrow 90^\\circ$。",
+      "(a) After $P_1$: $0.5\\,I_0$; after $P_2$: $0.5\\,I_0\\cos^2 45^\\circ = 0.25\\,I_0$; after $P_3$: <span class='kw'>$0.25\\,I_0\\cos^2 45^\\circ = 0.125\\,I_0$</span>. <span class='mark-tag'>1M+1M+1A</span><br>(b) $P_2$ rotates the polarization plane to $45^\\circ$, giving a component along $P_3$'s axis. <span class='mark-tag'>1A</span>",
+      "(a) 經 $P_1$ 後為 $0.5\\,I_0$；經 $P_2$ 後為 $0.25\\,I_0$；經 $P_3$ 後為 <span class='kw'>$0.25\\,I_0\\cos^2 45^\\circ = 0.125\\,I_0$</span>。<span class='mark-tag'>1M+1M+1A</span><br>(b) $P_2$ 將偏振方向轉至 $45^\\circ$，使其在 $P_3$ 透振軸方向上有分量。<span class='mark-tag'>1A</span>"
+    ],
+    [2019, '1A', 'Q16', 'Speed of EM Waves in Glass', '電磁波在玻璃中的速率',
+      `<svg viewBox="0 0 360 75"><rect x="130" y="15" width="120" height="45" fill="#dbeafe" stroke="#1d4ed8"/><line x1="30" y1="38" x2="330" y2="38" stroke="#ef4444" stroke-width="2"/><text x="155" y="42" font-size="11">Glass n = 1.5</text></svg>`,
+      "When red light enters glass ($n = 1.50$) from air, which statement is correct?",
+      "紅光由空氣進入玻璃（$n = 1.50$）時，下列哪項正確？",
+      ["A. Speed decreases to $2.0 \\times 10^8\\text{ m s}^{-1}$ and $f$ decreases", "B. Speed decreases to $2.0 \\times 10^8\\text{ m s}^{-1}$ and $f$ is unchanged", "C. Speed stays at $3.0 \\times 10^8\\text{ m s}^{-1}$", "D. Wavelength increases"],
+      ["A. 波速減至 $2.0 \\times 10^8\\text{ m s}^{-1}$ 且 $f$ 減少", "B. 波速減至 $2.0 \\times 10^8\\text{ m s}^{-1}$ 且 $f$ 不變", "C. 波速維持 $3.0 \\times 10^8\\text{ m s}^{-1}$", "D. 波長增加"],
+      1,
+      "$v = c / n = 3.0 \\times 10^8 / 1.5 = 2.0 \\times 10^8\\text{ m s}^{-1}$, while $f$ stays unchanged.",
+      "$v = c / n = 3.0 \\times 10^8 / 1.5 = 2.0 \\times 10^8\\text{ m s}^{-1}$，而頻率 $f$ 維持不變。",
+      "<strong>Answer: B.</strong> <span class='kw'>$v = c/n = 2.0 \\times 10^8\\text{ m s}^{-1}$</span> and <span class='kw'>$f$ is unchanged</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong><span class='kw'>$v = c/n = 2.0 \\times 10^8\\text{ m s}^{-1}$</span> 且<span class='kw'>頻率 $f$ 不變</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2019, '1B', 'Q7', 'Ultrasound Motion Sensor', '超聲波運動感應器',
+      `<svg viewBox="0 0 360 90"><rect x="30" y="25" width="40" height="40" fill="#dbeafe" stroke="#1d4ed8"/><line x1="310" y1="10" x2="310" y2="80" stroke="#0f172a" stroke-width="4"/><line x1="70" y1="45" x2="310" y2="45" stroke="#0d9488" stroke-dasharray="4"/><text x="155" y="38" font-size="11">d = 0.85 m</text></svg>`,
+      "An ultrasonic sensor emits <span class='kw'>$40\\text{ kHz}$</span> pulses toward a reflector $0.85\\text{ m}$ away ($v = 340\\text{ m s}^{-1}$).<br>(a) Find the wavelength $\\lambda$ in air. (2 marks)<br>(b) Calculate the echo detection time $t$. (2 marks)",
+      "超聲波感應器向 $0.85\\text{ m}$ 外的反射板發射 <span class='kw'>$40\\text{ kHz}$</span> 脈衝（$v = 340\\text{ m s}^{-1}$）。<br>(a) 求空氣中的波長 $\\lambda$。(2 分)<br>(b) 計算探測到回聲的時間 $t$。(2 分)",
+      null, null, 0,
+      "Convert $40\\text{ kHz} = 40\\,000\\text{ Hz}$ and use $t = 2d/v$.",
+      "先換算 $40\\text{ kHz} = 40\\,000\\text{ Hz}$，再利用 $t = 2d/v$。",
+      "(a) $\\lambda = \\frac{340}{40\\,000} =$ <span class='kw'>$8.5\\text{ mm}$</span>. <span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>$t = \\frac{2(0.85)}{340} = 5.0\\text{ ms}$</span>. <span class='mark-tag'>1M+1A</span>",
+      "(a) $\\lambda = \\frac{340}{40\\,000} =$ <span class='kw'>$8.5\\text{ mm}$</span>。<span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>$t = \\frac{2(0.85)}{340} = 5.0\\text{ ms}$</span>。<span class='mark-tag'>1M+1A</span>"
+    ],
+    [2020, '1A', 'Q14', 'Longitudinal Compression Point', '縱波密部位置判斷',
+      `<svg viewBox="0 0 360 85"><line x1="20" y1="45" x2="340" y2="45" stroke="#94a3b8"/><path d="M 30 45 Q 75 10, 120 45 T 210 45 T 300 45" fill="none" stroke="#0d9488" stroke-width="2"/><text x="115" y="65" font-size="11">P</text><text x="205" y="65" font-size="11">Q</text></svg>`,
+      "In an $s\\text{–}x$ graph of a longitudinal wave ($+s$ = right), $P$ has $s = 0$ with negative slope while $Q$ has $s = 0$ with positive slope. Which is a <span class='kw'>compression</span>?",
+      "縱波的 $s\\text{–}x$ 圖中（$+s$ 代表向右位移），$P$ 點 $s = 0$ 且斜率為負，$Q$ 點 $s = 0$ 且斜率為正。哪一點是<span class='kw'>密部</span>？",
+      ["A. $P$", "B. $Q$", "C. Both $P$ and $Q$", "D. Neither"],
+      ["A. $P$", "B. $Q$", "C. $P$ 與 $Q$ 皆是", "D. 兩者皆非"],
+      0,
+      "At $P$, left particles have $+s$ (shifted right) and right particles have $-s$ (shifted left).",
+      "在 $P$ 點，左側質點向右移（$+s$），右側質點向左移（$-s$）。",
+      "<strong>Answer: A.</strong> Particles crowd inward toward <span class='kw'>$P$</span>, forming a <span class='kw'>compression</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：A。</strong>兩側質點向 <span class='kw'>$P$</span> 點集中，形成<span class='kw'>密部</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2020, '1B', 'Q6', 'Total Internal Reflection Prism', '全內反射直角稜鏡',
+      `<svg viewBox="0 0 360 95"><polygon points="120,20 120,80 220,80" fill="#dbeafe" stroke="#1d4ed8"/><line x1="50" y1="50" x2="170" y2="50" stroke="#dc2626" stroke-width="2"/><line x1="170" y1="50" x2="170" y2="90" stroke="#dc2626" stroke-width="2"/></svg>`,
+      "A ray enters a $45^\\circ\\text{–}90^\\circ\\text{–}45^\\circ$ glass prism ($n = 1.50$) normally.<br>(a) Show that the ray undergoes <span class='kw'>total internal reflection</span> at the hypotenuse. (2 marks)<br>(b) State one optical device using such prisms. (1 mark)",
+      "光線垂直射入 $45^\\circ\\text{–}90^\\circ\\text{–}45^\\circ$ 玻璃稜鏡（$n = 1.50$）。<br>(a) 證明光線在斜邊發生<span class='kw'>全內反射</span>。(2 分)<br>(b) 舉出一種應用此稜鏡的光學儀器。(1 分)",
+      null, null, 0,
+      "$\\theta_c = \\arcsin(1/1.50) = 41.8^\\circ < 45^\\circ$.",
+      "$\\theta_c = \\arcsin(1/1.50) = 41.8^\\circ < 45^\\circ$。",
+      "(a) $\\theta_c = \\arcsin(1/1.50) = 41.8^\\circ$; since <span class='kw'>$i = 45^\\circ > 41.8^\\circ$</span>, TIR occurs. <span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>Periscope / binoculars</span>. <span class='mark-tag'>1A</span>",
+      "(a) $\\theta_c = \\arcsin(1/1.50) = 41.8^\\circ$；因 <span class='kw'>$i = 45^\\circ > 41.8^\\circ$</span>，故發生全內反射。<span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>潛望鏡／雙筒望遠鏡</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2021, '1A', 'Q15', 'Double-Slit Fringe Spacing', '雙縫條紋間距變化',
+      `<svg viewBox="0 0 360 75"><line x1="70" y1="15" x2="70" y2="65" stroke="#0f172a" stroke-width="3" stroke-dasharray="14,5"/><line x1="290" y1="15" x2="290" y2="65" stroke="#334155" stroke-width="3"/></svg>`,
+      "In Young's double-slit experiment, if slit separation $a$ is <span class='kw'>halved</span> and screen distance $D$ is <span class='kw'>doubled</span>, fringe spacing $\\Delta y$ becomes:",
+      "楊氏雙縫實驗中，若雙縫間距 $a$ <span class='kw'>減半</span>且屏幕距離 $D$ <span class='kw'>增至兩倍</span>，條紋間距 $\\Delta y$ 會變為原來的：",
+      ["A. $\\frac{1}{4}\\Delta y$", "B. $\\Delta y$", "C. $2\\Delta y$", "D. $4\\Delta y$"],
+      ["A. $\\frac{1}{4}\\Delta y$", "B. $\\Delta y$", "C. $2\\Delta y$", "D. $4\\Delta y$"],
+      3,
+      "$\\Delta y = \\lambda D / a$.",
+      "$\\Delta y = \\lambda D / a$。",
+      "<strong>Answer: D.</strong> <span class='kw'>$\\Delta y' = \\frac{\\lambda(2D)}{a/2} = 4\\Delta y$</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：D。</strong><span class='kw'>$\\Delta y' = \\frac{\\lambda(2D)}{a/2} = 4\\Delta y$</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2021, '1B', 'Q6', 'Microwave Interference Maxima', '微波干涉主極大',
+      `<svg viewBox="0 0 360 90"><circle cx="50" cy="30" r="4" fill="#1d4ed8"/><circle cx="50" cy="60" r="4" fill="#1d4ed8"/><circle cx="310" cy="45" r="4" fill="#dc2626"/><text x="318" y="48" font-size="11">X</text></svg>`,
+      "Two coherent microwave sources ($\\lambda = 3.0\\text{ cm}$) are <span class='kw'>$12.0\\text{ cm}$ apart</span> and in phase.<br>(a) State the path difference at central point $X$. (1 mark)<br>(b) Find the angle $\\theta$ of the <span class='kw'>2nd-order constructive maximum</span>. (3 marks)",
+      "兩個相干微波源（$\\lambda = 3.0\\text{ cm}$）<span class='kw'>相距 $12.0\\text{ cm}$</span> 且同相發射。<br>(a) 寫出中央點 $X$ 的程差。(1 分)<br>(b) 求<span class='kw'>第二級相長干涉極大</span>的夾角 $\\theta$。(3 分)",
+      null, null, 0,
+      "Use $d\\sin\\theta = n\\lambda$ with $n = 2$.",
+      "利用 $d\\sin\\theta = n\\lambda$，代入 $n = 2$。",
+      "(a) <span class='kw'>$\\Delta = 0$</span>. <span class='mark-tag'>1A</span><br>(b) $12.0\\sin\\theta = 2(3.0) \\implies \\sin\\theta = 0.50 \\implies \\theta =$ <span class='kw'>$30^\\circ$</span>. <span class='mark-tag'>1M+1A+1A</span>",
+      "(a) <span class='kw'>$\\Delta = 0$</span>。<span class='mark-tag'>1A</span><br>(b) $12.0\\sin\\theta = 2(3.0) \\implies \\sin\\theta = 0.50 \\implies \\theta =$ <span class='kw'>$30^\\circ$</span>。<span class='mark-tag'>1M+1A+1A</span>"
+    ],
+    [2022, '1A', 'Q15', 'Increasing Diffraction Spreading', '增強繞射擴散程度',
+      `<svg viewBox="0 0 360 80"><rect x="140" y="10" width="8" height="24" fill="#0f172a"/><rect x="140" y="46" width="8" height="24" fill="#0f172a"/><line x1="60" y1="15" x2="60" y2="65" stroke="#1d4ed8" stroke-width="2"/></svg>`,
+      "To <span class='kw'>increase diffraction</span> of water waves through a fixed gap, one should:",
+      "要<span class='kw'>增強水波</span>通過固定狹縫的<span class='kw'>繞射</span>，應：",
+      ["A. Increase vibrator frequency", "B. Decrease vibrator frequency", "C. Decrease water depth", "D. Increase amplitude"],
+      ["A. 增加振動器頻率", "B. 減低振動器頻率", "C. 減少水深", "D. 增加振幅"],
+      1,
+      "Decreasing $f$ increases $\\lambda = v/f$.",
+      "減低頻率 $f$ 會增加波長 $\\lambda = v/f$。",
+      "<strong>Answer: B.</strong> <span class='kw'>Decreasing frequency</span> increases $\\lambda$, increasing $\\lambda/w$. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong><span class='kw'>減低頻率</span>可增加波長 $\\lambda$，使繞射更明顯。<span class='mark-tag'>1A</span>"
+    ],
+    [2022, '1B', 'Q7', 'Stationary Wave Node Spacing', '駐波波節間距與波速',
+      `<svg viewBox="0 0 360 85"><path d="M 30 45 Q 75 10, 120 45 Q 165 80, 210 45 Q 255 10, 300 45" fill="none" stroke="#1d4ed8" stroke-width="2"/><text x="140" y="80" font-size="11">4 nodes span 0.75 m</text></svg>`,
+      "A stationary wave on a string has <span class='kw'>4 consecutive nodes</span> spanning $0.75\\text{ m}$ at $f = 80\\text{ Hz}$.<br>(a) Find the wavelength $\\lambda$. (2 marks)<br>(b) Calculate the wave speed $v$. (2 marks)",
+      "弦線上的駐波有 <span class='kw'>$4$ 個連續波節</span>，跨度為 $0.75\\text{ m}$，頻率 $f = 80\\text{ Hz}$。<br>(a) 求波長 $\\lambda$。(2 分)<br>(b) 計算波速 $v$。(2 分)",
+      null, null, 0,
+      "4 consecutive nodes contain $3$ intervals of $\\lambda/2$.",
+      "$4$ 個連續波節之間共有 $3$ 個 $\\lambda/2$ 間距。",
+      "(a) $3(\\frac{\\lambda}{2}) = 0.75 \\implies \\lambda =$ <span class='kw'>$0.50\\text{ m}$</span>. <span class='mark-tag'>1M+1A</span><br>(b) $v = 80 \\times 0.50 =$ <span class='kw'>$40\\text{ m s}^{-1}$</span>. <span class='mark-tag'>1M+1A</span>",
+      "(a) $3(\\frac{\\lambda}{2}) = 0.75 \\implies \\lambda =$ <span class='kw'>$0.50\\text{ m}$</span>。<span class='mark-tag'>1M+1A</span><br>(b) $v = 80 \\times 0.50 =$ <span class='kw'>$40\\text{ m s}^{-1}$</span>。<span class='mark-tag'>1M+1A</span>"
+    ],
+    [2023, '1A', 'Q16', 'Audible Frequency Range', '人類可聽頻率範圍',
+      `<svg viewBox="0 0 360 70"><rect x="30" y="20" width="300" height="30" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="65" y="39" font-size="11">Infrasound | 20 Hz — 20 kHz | Ultrasound</text></svg>`,
+      "Which frequency corresponds to <span class='kw'>ultrasound</span>?",
+      "下列哪個頻率屬於<span class='kw'>超聲波</span>？",
+      ["A. $15\\text{ Hz}$", "B. $500\\text{ Hz}$", "C. $15\\text{ kHz}$", "D. $40\\text{ kHz}$"],
+      ["A. $15\\text{ Hz}$", "B. $500\\text{ Hz}$", "C. $15\\text{ kHz}$", "D. $40\\text{ kHz}$"],
+      3,
+      "Ultrasound has $f > 20\\text{ kHz}$.",
+      "超聲波頻率高於 $20\\text{ kHz}$。",
+      "<strong>Answer: D.</strong> <span class='kw'>$40\\text{ kHz} > 20\\text{ kHz}$</span> is ultrasound. <span class='mark-tag'>1A</span>",
+      "<strong>答案：D。</strong><span class='kw'>$40\\text{ kHz} > 20\\text{ kHz}$</span>，屬於超聲波。<span class='mark-tag'>1A</span>"
+    ],
+    [2023, '1B', 'Q7', 'Optical Fibre Cladding', '光導纖維包層與全內反射',
+      `<svg viewBox="0 0 360 85"><rect x="40" y="20" width="280" height="45" fill="#eff6ff" stroke="#1d4ed8"/><line x1="40" y1="42" x2="140" y2="20" stroke="#dc2626" stroke-width="2"/><line x1="140" y1="20" x2="250" y2="65" stroke="#dc2626" stroke-width="2"/></svg>`,
+      "A step-index optical fibre has core <span class='kw'>$n_1 = 1.48$</span> and cladding <span class='kw'>$n_2 = 1.44$</span>.<br>(a) Find the critical angle $\\theta_c$ at the core-cladding boundary. (2 marks)<br>(b) State one advantage of optical fibres over copper wires. (1 mark)",
+      "階躍折射率光導纖維的纖芯 <span class='kw'>$n_1 = 1.48$</span>，包層 <span class='kw'>$n_2 = 1.44$</span>。<br>(a) 求纖芯與包層交界面的臨界角 $\\theta_c$。(2 分)<br>(b) 寫出光纖相比銅線的一項優點。(1 分)",
+      null, null, 0,
+      "$\\sin\\theta_c = n_2 / n_1 = 1.44 / 1.48$.",
+      "$\\sin\\theta_c = n_2 / n_1 = 1.44 / 1.48$。",
+      "(a) $\\sin\\theta_c = \\frac{1.44}{1.48} \\implies \\theta_c =$ <span class='kw'>$76.7^\\circ$</span>. <span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>Higher bandwidth / no EM interference / lower signal loss</span>. <span class='mark-tag'>1A</span>",
+      "(a) $\\sin\\theta_c = \\frac{1.44}{1.48} \\implies \\theta_c =$ <span class='kw'>$76.7^\\circ$</span>。<span class='mark-tag'>1M+1A</span><br>(b) <span class='kw'>傳輸頻寬更高／不受電磁干擾／訊號衰減較低</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2024, '1A', 'Q16', 'String Tension & Frequency', '弦線張力與基頻關係',
+      `<svg viewBox="0 0 360 80"><path d="M 40 40 Q 180 10, 320 40 Q 180 70, 40 40" fill="none" stroke="#1d4ed8" stroke-width="2"/></svg>`,
+      "A wire vibrates in its fundamental mode at $120\\text{ Hz}$. If wave speed $v$ is <span class='kw'>doubled</span> at fixed $L$, the new fundamental frequency is:",
+      "金屬線以 $120\\text{ Hz}$ 作基頻振動。若長度 $L$ 不變而波速 $v$ <span class='kw'>增至兩倍</span>，新基頻是多少？",
+      ["A. $60\\text{ Hz}$", "B. $120\\text{ Hz}$", "C. $240\\text{ Hz}$", "D. $480\\text{ Hz}$"],
+      ["A. $60\\text{ Hz}$", "B. $120\\text{ Hz}$", "C. $240\\text{ Hz}$", "D. $480\\text{ Hz}$"],
+      2,
+      "$f_1 = v / (2L) \\propto v$.",
+      "$f_1 = v / (2L) \\propto v$。",
+      "<strong>Answer: C.</strong> Doubling $v$ doubles $f_1$ to <span class='kw'>$240\\text{ Hz}$</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：C。</strong>波速加倍使基頻增至 <span class='kw'>$240\\text{ Hz}$</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2024, '1B', 'Q6', 'Standing Microwaves & Metal Reflector', '微波駐波與金屬反射板',
+      `<svg viewBox="0 0 360 85"><rect x="30" y="25" width="35" height="35" fill="#dbeafe" stroke="#1d4ed8"/><line x1="310" y1="15" x2="310" y2="75" stroke="#0f172a" stroke-width="4"/><circle cx="170" cy="42" r="5" fill="#dc2626"/><text x="150" y="32" font-size="11">Probe</text></svg>`,
+      "Microwaves reflect normally off a metal sheet to form a stationary wave. A detector moved $9.0\\text{ cm}$ passes through <span class='kw'>6 consecutive minima (nodes)</span>.<br>(a) Calculate the microwave wavelength $\\lambda$. (2 marks)<br>(b) Find its frequency ($c = 3.00 \\times 10^8\\text{ m s}^{-1}$). (2 marks)",
+      "微波垂直射向金屬板反射形成駐波。探測器移動 $9.0\\text{ cm}$ 期間經過 <span class='kw'>$6$ 個連續極小值（波節）</span>。<br>(a) 計算微波波長 $\\lambda$。(2 分)<br>(b) 求微波頻率（$c = 3.00 \\times 10^8\\text{ m s}^{-1}$）。(2 分)",
+      null, null, 0,
+      "6 consecutive nodes span $5$ intervals of $\\lambda/2$.",
+      "$6$ 個連續波節包含 $5$ 個 $\\lambda/2$ 間距。",
+      "(a) $5(\\frac{\\lambda}{2}) = 9.0\\text{ cm} \\implies \\lambda =$ <span class='kw'>$3.6\\text{ cm}$</span>. <span class='mark-tag'>1M+1A</span><br>(b) $f = \\frac{3.00 \\times 10^8}{0.036} =$ <span class='kw'>$8.33 \\times 10^9\\text{ Hz}$</span>. <span class='mark-tag'>1M+1A</span>",
+      "(a) $5(\\frac{\\lambda}{2}) = 9.0\\text{ cm} \\implies \\lambda =$ <span class='kw'>$3.6\\text{ cm}$</span>。<span class='mark-tag'>1M+1A</span><br>(b) $f = \\frac{3.00 \\times 10^8}{0.036} =$ <span class='kw'>$8.33 \\times 10^9\\text{ Hz}$</span>。<span class='mark-tag'>1M+1A</span>"
+    ],
+    [2025, '1A', 'Q14', 'Grating vs Prism Dispersion', '衍射光柵與稜鏡色散比較',
+      `<svg viewBox="0 0 360 85"><line x1="80" y1="15" x2="80" y2="75" stroke="#0f172a" stroke-width="3" stroke-dasharray="4"/><line x1="80" y1="45" x2="310" y2="18" stroke="#ef4444" stroke-width="2"/><line x1="80" y1="45" x2="310" y2="34" stroke="#8b5cf6" stroke-width="2"/></svg>`,
+      "When white light passes through a <span class='kw'>diffraction grating</span>, which statement is correct?",
+      "白光通過<span class='kw'>衍射光柵</span>時，下列哪項正確？",
+      ["A. Central maximum ($n=0$) is violet", "B. Red is deviated more than violet in 1st order", "C. Violet is deviated more than red in 1st order", "D. Only one spectrum is formed"],
+      ["A. 中央極大（$n=0$）呈紫色", "B. 第一級光譜中紅光偏折角大於紫光", "C. 第一級光譜中紫光偏折角大於紅光", "D. 只形成一組光譜"],
+      1,
+      "In a grating, $\\sin\\theta = n\\lambda / d$, so longer $\\lambda$ bends more.",
+      "光柵公式 $\\sin\\theta = n\\lambda / d$ 顯示波長愈長，偏折角愈大。",
+      "<strong>Answer: B.</strong> Central maximum is white; <span class='kw'>red ($\\lambda$ longer) is deviated more than violet</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong>中央極大呈白色；第一級光譜中<span class='kw'>紅光偏折角大於紫光</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2025, '1B', 'Q6', 'White Light Grating Overlap', '白光光柵高級光譜重疊判斷',
+      `<svg viewBox="0 0 360 90"><line x1="80" y1="15" x2="80" y2="80" stroke="#0f172a" stroke-width="3" stroke-dasharray="4"/><line x1="80" y1="48" x2="310" y2="18" stroke="#ef4444" stroke-width="2"/><line x1="80" y1="48" x2="310" y2="34" stroke="#8b5cf6" stroke-width="2"/></svg>`,
+      "White light ($400\\text{–}700\\text{ nm}$) passes through a $400\\text{ lines mm}^{-1}$ grating.<br>(a) Find the <span class='kw'>angular width $\\Delta\\theta$</span> of the 1st-order spectrum. (3 marks)<br>(b) Show whether <span class='kw'>2nd-order violet</span> overlaps with <span class='kw'>1st-order red</span>. (2 marks)",
+      "白光（$400\\text{–}700\\text{ nm}$）通過每毫米 $400$ 條線的衍射光柵。<br>(a) 求第一級光譜的<span class='kw'>角闊度 $\\Delta\\theta$</span>。(3 分)<br>(b) 判斷<span class='kw'>第二級紫光</span>與<span class='kw'>第一級紅光</span>是否重疊。(2 分)",
+      null, null, 0,
+      "$d = 2.5 \\times 10^{-6}\\text{ m}$; compare $2\\lambda_V = 800\\text{ nm}$ with $1\\lambda_R = 700\\text{ nm}$.",
+      "$d = 2.5 \\times 10^{-6}\\text{ m}$；比較 $2\\lambda_V = 800\\text{ nm}$ 與 $1\\lambda_R = 700\\text{ nm}$。",
+      "(a) $\\theta_V = 9.21^\\circ$, $\\theta_R = 16.26^\\circ \\implies \\Delta\\theta =$ <span class='kw'>$7.05^\\circ$</span>. <span class='mark-tag'>1M+1M+1A</span><br>(b) Since <span class='kw'>$2\\lambda_V = 800\\text{ nm} > 700\\text{ nm} = \\lambda_R$</span>, $\\theta_{2V} > \\theta_{1R}$, so <span class='kw'>no overlap</span> occurs. <span class='mark-tag'>1M+1A</span>",
+      "(a) $\\theta_V = 9.21^\\circ$，$\\theta_R = 16.26^\\circ \\implies \\Delta\\theta =$ <span class='kw'>$7.05^\\circ$</span>。<span class='mark-tag'>1M+1M+1A</span><br>(b) 因 <span class='kw'>$2\\lambda_V = 800\\text{ nm} > 700\\text{ nm} = \\lambda_R$</span>，故 $\\theta_{2V} > \\theta_{1R}$，兩者<span class='kw'>不會重疊</span>。<span class='mark-tag'>1M+1A</span>"
+    ],
+    [2026, '1A', 'Q15', 'Coherent Wave Interference', '相干波源干涉條件',
+      `<svg viewBox="0 0 360 75"><circle cx="80" cy="38" r="5" fill="#1d4ed8"/><circle cx="280" cy="38" r="5" fill="#1d4ed8"/><text x="125" y="42" font-size="11">Coherent Sources S₁, S₂</text></svg>`,
+      "Two wave sources are <span class='kw'>coherent</span> if they have:",
+      "兩個波源稱為<span class='kw'>相干波源</span>，必須具備：",
+      ["A. Equal amplitudes only", "B. Constant phase difference and identical frequency", "C. Opposite travel directions", "D. High intensity"],
+      ["A. 僅相同振幅", "B. 恆定相位差及相同頻率", "C. 相反傳播方向", "D. 高強度"],
+      1,
+      "Definition of coherence in HKDSE Physics.",
+      "HKDSE 物理科中相干波源的標準定義。",
+      "<strong>Answer: B.</strong> Coherent sources maintain a <span class='kw'>constant phase difference</span> and <span class='kw'>identical frequency</span>. <span class='mark-tag'>1A</span>",
+      "<strong>答案：B。</strong>相干波源必須具有<span class='kw'>恆定相位差</span>及<span class='kw'>相同頻率</span>。<span class='mark-tag'>1A</span>"
+    ],
+    [2026, '1B', 'Q7', 'Acoustic Resonance Tube', '聲波共鳴管與管口修正',
+      `<svg viewBox="0 0 360 85"><rect x="40" y="25" width="220" height="35" fill="none" stroke="#0f172a" stroke-width="2"/><line x1="260" y1="25" x2="260" y2="60" stroke="#dc2626" stroke-width="4"/><text x="110" y="76" font-size="11">L₁ = 0.25 m, L₂ = 0.75 m</text></svg>`,
+      "A $340\\text{ Hz}$ tuning fork resonates with a closed air column at shortest length $L_1 = 0.25\\text{ m}$ and next length $L_2 = 0.75\\text{ m}$.<br>(a) Determine $\\lambda$ accounting for <span class='kw'>end correction</span>. (2 marks)<br>(b) Calculate the speed of sound $v$. (2 marks)",
+      "一支 $340\\text{ Hz}$ 音叉與一端閉合空氣柱在最短長度 $L_1 = 0.25\\text{ m}$ 及下一長度 $L_2 = 0.75\\text{ m}$ 產生共鳴。<br>(a) 考慮<span class='kw'>管口修正</span>，求聲波波長 $\\lambda$。(2 分)<br>(b) 計算空氣中的聲速 $v$。(2 分)",
+      null, null, 0,
+      "Subtracting $L_1 = \\frac{\\lambda}{4} - c$ from $L_2 = \\frac{3\\lambda}{4} - c$ gives $L_2 - L_1 = \\frac{\\lambda}{2}$.",
+      "將 $L_2 = \\frac{3\\lambda}{4} - c$ 減去 $L_1 = \\frac{\\lambda}{4} - c$ 可消去管口修正 $c$：$L_2 - L_1 = \\frac{\\lambda}{2}$。",
+      "(a) <span class='kw'>$L_2 - L_1 = \\frac{\\lambda}{2} = 0.50\\text{ m} \\implies \\lambda = 1.00\\text{ m}$</span>. <span class='mark-tag'>1M+1A</span><br>(b) $v = 340 \\times 1.00 =$ <span class='kw'>$340\\text{ m s}^{-1}$</span>. <span class='mark-tag'>1M+1A</span>",
+      "(a) <span class='kw'>$L_2 - L_1 = \\frac{\\lambda}{2} = 0.50\\text{ m} \\implies \\lambda = 1.00\\text{ m}$</span>。<span class='mark-tag'>1M+1A</span><br>(b) $v = 340 \\times 1.00 =$ <span class='kw'>$340\\text{ m s}^{-1}$</span>。<span class='mark-tag'>1M+1A</span>"
+    ]
+  ];
+
+  function renderConceptQuizzes() {
+    const t = i18n[lang];
+    document.querySelectorAll('.concept-quiz').forEach(container => {
+      const idx = parseInt(container.dataset.quiz, 10);
+      const items = conceptQuizzes[idx];
+      container.innerHTML = `
+        <div class="quiz-head">
+          <strong>${t.quizHead}</strong>
+          <div>
+            <span class="badge paper" id="qScore_${idx}" style="margin-right:0.5rem;">${t.scoreLbl}: ${quizScores[idx]} / 3</span>
+            <button type="button" class="btn reset-q" data-idx="${idx}">${t.resetBtn}</button>
+          </div>
+        </div>
+        ${items.map((item, qi) => {
+          const data = item[lang];
+          return `
+            <div class="q-block" data-idx="${idx}" data-qi="${qi}">
+              <div class="q-title">${data.q}</div>
+              <div class="mc-options">
+                ${data.opts.map((opt, oi) => `<button type="button" class="mc-opt" data-oi="${oi}">${opt}</button>`).join('')}
+              </div>
+              <button type="button" class="btn toggle-hint">${t.showHint}</button>
+              <div class="hint-box">${data.hint}</div>
+              <div class="exp-box">${data.exp}</div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    });
+  }
+
+  function renderGraded() {
+    const t = i18n[lang];
+    const container = document.getElementById('gradedContainer');
+    container.innerHTML = gradedItems
+      .filter(it => currentExFilter === 'all' || it.level === currentExFilter)
+      .map(it => {
+        const d = it[lang];
+        return `
+          <div class="problem-card">
+            <div class="problem-meta">
+              <span class="badge ${it.level}">${d.tag}</span>
+              <strong>${d.title}</strong>
+            </div>
+            <div class="svg-diagram">${it.svg}</div>
+            <p>${d.prompt}</p>
+            <div class="btn-row">
+              <button type="button" class="btn toggle-hint">${t.showHint}</button>
+              <button type="button" class="btn primary toggle-sol">${t.showSol}</button>
+            </div>
+            <div class="hint-box">${d.hint}</div>
+            <div class="exp-box">${d.sol}</div>
+          </div>
+        `;
+      }).join('');
+  }
+
+  function renderYearFilters() {
+    const t = i18n[lang];
+    const bar = document.getElementById('ppYearFilters');
+    const years = Array.from({ length: 15 }, (_, i) => 2012 + i);
+    bar.innerHTML = `<button type="button" class="filter-pill ${currentPpYear === 'all' ? 'active' : ''}" data-year="all">${t.allYears}</button>` +
+      years.map(y => `<button type="button" class="filter-pill ${String(currentPpYear) === String(y) ? 'active' : ''}" data-year="${y}">${y}</button>`).join('');
+  }
+
+  function renderPastPapers() {
+    const t = i18n[lang];
+    const container = document.getElementById('ppContainer');
+    container.innerHTML = rawPastPapers
+      .filter(p => {
+        const [yr, paper] = p;
+        if (currentPpType !== 'all' && paper !== currentPpType) return false;
+        if (currentPpYear !== 'all' && String(yr) !== String(currentPpYear)) return false;
+        return true;
+      })
+      .map(p => {
+        const [yr, paper, qNum, topEn, topZh, svg, prEn, prZh, optsEn, optsZh, ans, hEn, hZh, sEn, sZh] = p;
+        const ref = lang === 'en' ? `HKDSE ${yr} Paper ${paper} ${qNum}` : `HKDSE ${yr} 卷一${paper === '1A' ? '甲' : '乙'} ${qNum}`;
+        const topic = lang === 'en' ? topEn : topZh;
+        const prompt = lang === 'en' ? prEn : prZh;
+        const opts = lang === 'en' ? optsEn : optsZh;
+        const hint = lang === 'en' ? hEn : hZh;
+        const sol = lang === 'en' ? sEn : sZh;
+        return `
+          <div class="problem-card">
+            <div class="problem-meta">
+              <span class="badge paper">${ref}</span>
+              <span class="badge">${topic}</span>
+            </div>
+            <div class="svg-diagram">${svg}</div>
+            <p>${prompt}</p>
+            ${paper === '1A' ? `
+              <div class="mc-options">
+                ${opts.map((o, oi) => `<button type="button" class="mc-opt pp-opt" data-ans="${ans}" data-oi="${oi}">${o}</button>`).join('')}
+              </div>
+            ` : ''}
+            <div class="btn-row">
+              <button type="button" class="btn toggle-hint">${t.showHint}</button>
+              <button type="button" class="btn primary toggle-sol">${t.showSol}</button>
+            </div>
+            <div class="hint-box">${hint}</div>
+            <div class="exp-box">${sol}</div>
+          </div>
+        `;
+      }).join('');
+  }
+
+  function applyLanguage() {
+    const t = i18n[lang];
+    document.getElementById('brandTitle').textContent = t.brandTitle;
+    document.getElementById('navNotes').textContent = t.navNotes;
+    document.getElementById('navFormulas').textContent = t.navFormulas;
+    document.getElementById('navLabs').textContent = t.navLabs;
+    document.getElementById('navExamples').textContent = t.navExamples;
+    document.getElementById('navPastPapers').textContent = t.navPastPapers;
+    document.getElementById('langToggle').textContent = lang === 'en' ? '中文 / Eng' : '中 / English';
+
+    document.getElementById('heroTitle').textContent = t.heroTitle;
+    document.getElementById('heroSub').innerHTML = t.heroSub;
+    document.getElementById('heroStats').innerHTML = t.stats.map(s => `<span class="stat-pill">${s}</span>`).join('');
+
+    document.getElementById('sec1Title').textContent = t.sec1Title;
+    document.getElementById('sec1Tag').textContent = t.sec1Tag;
+    document.getElementById('notesGrid').innerHTML = t.notesHTML;
+
+    document.getElementById('sec2Title').textContent = t.sec2Title;
+    document.getElementById('sec2Tag').textContent = t.sec2Tag;
+    document.getElementById('formulaTableWrap').innerHTML = t.formulasHTML;
+
+    document.getElementById('sec3Title').textContent = t.sec3Title;
+    document.getElementById('sec3Tag').textContent = t.sec3Tag;
+    t.tabs.forEach((lbl, i) => {
+      const el = document.getElementById('tab' + i);
+      if (el) el.textContent = lbl;
+    });
+
+    document.getElementById('sec4Title').textContent = t.sec4Title;
+    document.getElementById('sec4Tag').textContent = t.sec4Tag;
+    document.getElementById('exAll').textContent = t.exFilters[0];
+    document.getElementById('exL1').textContent = t.exFilters[1];
+    document.getElementById('exL2').textContent = t.exFilters[2];
+    document.getElementById('exL3').textContent = t.exFilters[3];
+
+    document.getElementById('sec5Title').textContent = t.sec5Title;
+    document.getElementById('sec5Tag').textContent = t.sec5Tag;
+    document.getElementById('ppAll').textContent = t.ppFilters[0];
+    document.getElementById('pp1A').textContent = t.ppFilters[1];
+    document.getElementById('pp1B').textContent = t.ppFilters[2];
+    document.getElementById('footerText').textContent = t.footer;
+
+    renderConceptQuizzes();
+    renderGraded();
+    renderYearFilters();
+    renderPastPapers();
+    typesetMath();
+  }
+
+  document.addEventListener('click', (e) => {
+    const navBtn = e.target.closest('.nav-btn');
+    if (navBtn) {
+      e.preventDefault();
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      navBtn.classList.add('active');
+      const sec = document.getElementById(navBtn.dataset.scroll);
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    if (e.target.closest('#langToggle')) {
+      lang = lang === 'en' ? 'zh' : 'en';
+      applyLanguage();
+      return;
+    }
+
+    const simTab = e.target.closest('.sim-tab');
+    if (simTab) {
+      document.querySelectorAll('.sim-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.sim-pane').forEach(p => p.classList.remove('active'));
+      simTab.classList.add('active');
+      const pane = document.getElementById(simTab.dataset.target);
+      if (pane) {
+        pane.classList.add('active');
+        typesetMath(pane);
+      }
+      return;
+    }
+
+    const exPill = e.target.closest('#exFilters .filter-pill');
+    if (exPill) {
+      document.querySelectorAll('#exFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      exPill.classList.add('active');
+      currentExFilter = exPill.dataset.lvl;
+      renderGraded();
+      typesetMath(document.getElementById('gradedContainer'));
+      return;
+    }
+
+    const ppTypePill = e.target.closest('#ppTypeFilters .filter-pill');
+    if (ppTypePill) {
+      document.querySelectorAll('#ppTypeFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      ppTypePill.classList.add('active');
+      currentPpType = ppTypePill.dataset.type;
+      renderPastPapers();
+      typesetMath(document.getElementById('ppContainer'));
+      return;
+    }
+
+    const ppYearPill = e.target.closest('#ppYearFilters .filter-pill');
+    if (ppYearPill) {
+      currentPpYear = ppYearPill.dataset.year;
+      renderYearFilters();
+      renderPastPapers();
+      typesetMath(document.getElementById('ppContainer'));
+      return;
+    }
+
+    const hintBtn = e.target.closest('.toggle-hint');
+    if (hintBtn) {
+      const parent = hintBtn.closest('.q-block, .problem-card');
+      const box = parent && parent.querySelector('.hint-box');
+      if (box) {
+        box.classList.toggle('open');
+        typesetMath(box);
+      }
+      return;
+    }
+
+    const solBtn = e.target.closest('.toggle-sol');
+    if (solBtn) {
+      const parent = solBtn.closest('.problem-card');
+      const box = parent && parent.querySelector('.exp-box');
+      if (box) {
+        box.classList.toggle('open');
+        typesetMath(box);
+      }
+      return;
+    }
+
+    const resetQ = e.target.closest('.reset-q');
+    if (resetQ) {
+      const idx = parseInt(resetQ.dataset.idx, 10);
+      quizScores[idx] = 0;
+      quizAnswered[idx] = [false, false, false];
+      renderConceptQuizzes();
+      typesetMath();
+      return;
+    }
+
+    const mcOpt = e.target.closest('.q-block .mc-opt');
+    if (mcOpt) {
+      const block = mcOpt.closest('.q-block');
+      const idx = parseInt(block.dataset.idx, 10);
+      const qi = parseInt(block.dataset.qi, 10);
+      const oi = parseInt(mcOpt.dataset.oi, 10);
+      const ans = conceptQuizzes[idx][qi].ans;
+      if (!quizAnswered[idx][qi]) {
+        quizAnswered[idx][qi] = true;
+        if (oi === ans) quizScores[idx]++;
+        const badge = document.getElementById(`qScore_${idx}`);
+        if (badge) badge.textContent = `${i18n[lang].scoreLbl}: ${quizScores[idx]} / 3`;
+      }
+      block.querySelectorAll('.mc-opt').forEach((b, bi) => {
+        b.classList.remove('correct', 'wrong');
+        if (bi === ans) b.classList.add('correct');
+        else if (bi === oi) b.classList.add('wrong');
+      });
+      const exp = block.querySelector('.exp-box');
+      if (exp) {
+        exp.classList.add('open');
+        typesetMath(exp);
+      }
+      return;
+    }
+
+    const ppOpt = e.target.closest('.pp-opt');
+    if (ppOpt) {
+      const card = ppOpt.closest('.problem-card');
+      const ans = parseInt(ppOpt.dataset.ans, 10);
+      const oi = parseInt(ppOpt.dataset.oi, 10);
+      card.querySelectorAll('.pp-opt').forEach((b, bi) => {
+        b.classList.remove('correct', 'wrong');
+        if (bi === ans) b.classList.add('correct');
+        else if (bi === oi) b.classList.add('wrong');
+      });
+      const exp = card.querySelector('.exp-box');
+      if (exp) {
+        exp.classList.add('open');
+        typesetMath(exp);
+      }
+    }
+  });
+
+  let simTime = 0;
+  let natMode = 'trans';
+  let natPaused = false;
+  let statShowComp = true;
+  let reflMode = 'fixed';
+  let reflPlaying = true;
+  let intPhase = 0;
+  let slitMode = 'double';
+
+  document.getElementById('nat_trans').onclick = e => { natMode = 'trans'; e.target.classList.add('active-btn'); document.getElementById('nat_long').classList.remove('active-btn'); };
+  document.getElementById('nat_long').onclick = e => { natMode = 'long'; e.target.classList.add('active-btn'); document.getElementById('nat_trans').classList.remove('active-btn'); };
+  document.getElementById('nat_pause').onclick = () => { natPaused = !natPaused; };
+  document.getElementById('stat_comp').onclick = e => { statShowComp = !statShowComp; e.target.classList.toggle('active-btn'); };
+  document.getElementById('refl_fixed').onclick = e => { reflMode = 'fixed'; e.target.classList.add('active-btn'); document.getElementById('refl_free').classList.remove('active-btn'); };
+  document.getElementById('refl_free').onclick = e => { reflMode = 'free'; e.target.classList.add('active-btn'); document.getElementById('refl_fixed').classList.remove('active-btn'); };
+  document.getElementById('refl_play').onclick = () => { reflPlaying = !reflPlaying; };
+  document.getElementById('refl_reset').onclick = () => { document.getElementById('refl_t').value = 0; };
+  document.getElementById('int_in').onclick = e => { intPhase = 0; e.target.classList.add('active-btn'); document.getElementById('int_anti').classList.remove('active-btn'); };
+  document.getElementById('int_anti').onclick = e => { intPhase = Math.PI; e.target.classList.add('active-btn'); document.getElementById('int_in').classList.remove('active-btn'); };
+  document.getElementById('slit_double').onclick = e => { slitMode = 'double'; e.target.classList.add('active-btn'); document.getElementById('slit_grat').classList.remove('active-btn'); };
+  document.getElementById('slit_grat').onclick = e => { slitMode = 'grating'; e.target.classList.add('active-btn'); document.getElementById('slit_double').classList.remove('active-btn'); };
+
+  function wavelengthToColor(nm) {
+    if (nm < 440) return '#8b5cf6';
+    if (nm < 490) return '#3b82f6';
+    if (nm < 520) return '#06b6d4';
+    if (nm < 570) return '#22c55e';
+    if (nm < 600) return '#eab308';
+    if (nm < 630) return '#f97316';
+    return '#ef4444';
+  }
+
+  function renderFrame() {
+    if (!natPaused) simTime += 0.025;
+
+    if (document.getElementById('sim_nature').classList.contains('active')) {
+      const lam = parseFloat(document.getElementById('nat_lam').value);
+      const freq = parseFloat(document.getElementById('nat_f').value);
+      const amp = parseFloat(document.getElementById('nat_a').value);
+      document.getElementById('nat_lam_v').textContent = lam.toFixed(1) + ' m';
+      document.getElementById('nat_f_v').textContent = freq.toFixed(1) + ' Hz';
+      document.getElementById('nat_a_v').textContent = amp.toFixed(1) + ' m';
+      document.getElementById('nat_v_out').textContent = (freq * lam).toFixed(1) + ' m/s';
+      document.getElementById('nat_t_out').textContent = (1 / freq).toFixed(2) + ' s';
+
+      const s = syncCanvas(document.getElementById('c_nature'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const midY = h * 0.52;
+        const k = (2 * Math.PI) / (lam * 45);
+        const omega = 2 * Math.PI * freq;
+
+        ctx.strokeStyle = '#334155';
+        ctx.beginPath(); ctx.moveTo(20, midY); ctx.lineTo(w - 20, midY); ctx.stroke();
+
+        if (natMode === 'trans') {
+          if (natPaused) {
+            ctx.strokeStyle = '#fbbf24';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            for (let x = 25; x < w - 25; x += 3) {
+              const y = midY - amp * 65 * Math.sin(k * x - omega * (simTime + 0.08));
+              if (x === 25) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let x = 25; x < w - 25; x += 3) {
+            const y = midY - amp * 65 * Math.sin(k * x - omega * simTime);
+            if (x === 25) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          const px = w * 0.36;
+          const py = midY - amp * 65 * Math.sin(k * px - omega * simTime);
+          const vy = -Math.cos(k * px - omega * simTime);
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py - vy * 36); ctx.stroke();
+        } else {
+          for (let x0 = 35; x0 < w - 35; x0 += 14) {
+            const x = x0 + amp * 16 * Math.sin(k * x0 - omega * simTime);
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(x, midY, 4.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+    }
+
+    if (document.getElementById('sim_stat').classList.contains('active')) {
+      const n = parseInt(document.getElementById('stat_n').value, 10);
+      const v = parseFloat(document.getElementById('stat_v').value);
+      const L = 1.20;
+      const lam = (2 * L) / n;
+      const f = (n * v) / (2 * L);
+      document.getElementById('stat_n_v').textContent = n;
+      document.getElementById('stat_v_v').textContent = v + ' m/s';
+      document.getElementById('stat_lam_out').textContent = lam.toFixed(2) + ' m';
+      document.getElementById('stat_f_out').textContent = f.toFixed(1) + ' Hz';
+      document.getElementById('stat_na_out').textContent = `${n + 1} N, ${n} A`;
+      document.getElementById('stat_nn_out').textContent = (lam / 2).toFixed(2) + ' m';
+
+      const s = syncCanvas(document.getElementById('c_stat'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const pad = 40, span = w - 2 * pad, midY = h * 0.5, A = 55;
+        if (statShowComp) {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          for (let i = 0; i <= span; i += 3) {
+            const y = midY - A * Math.sin((n * Math.PI * i) / span - simTime * 3);
+            if (i === 0) ctx.moveTo(pad + i, y); else ctx.lineTo(pad + i, y);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.beginPath();
+          for (let i = 0; i <= span; i += 3) {
+            const y = midY - A * Math.sin((n * Math.PI * i) / span + simTime * 3);
+            if (i === 0) ctx.moveTo(pad + i, y); else ctx.lineTo(pad + i, y);
+          }
+          ctx.stroke();
+        }
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        for (let i = 0; i <= span; i += 3) {
+          const y = midY - 2 * A * Math.sin((n * Math.PI * i) / span) * Math.cos(simTime * 3);
+          if (i === 0) ctx.moveTo(pad + i, y); else ctx.lineTo(pad + i, y);
+        }
+        ctx.stroke();
+        for (let k = 0; k <= n; k++) {
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath(); ctx.arc(pad + (k * span) / n, midY, 6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    if (document.getElementById('sim_refl').classList.contains('active')) {
+      const tSlider = document.getElementById('refl_t');
+      let t = parseFloat(tSlider.value);
+      if (reflPlaying) { t += 0.03; if (t > 6) t = 0; tSlider.value = t.toFixed(2); }
+      document.getElementById('refl_t_v').textContent = t.toFixed(2) + ' s';
+      document.getElementById('refl_bc_out').textContent = reflMode === 'fixed' ? 'Fixed (s = 0)' : 'Free (Max 2A)';
+      document.getElementById('refl_ph_out').textContent = reflMode === 'fixed' ? 'π rad' : '0 rad';
+
+      const s = syncCanvas(document.getElementById('c_refl'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const wallX = w - 65, midY = h * 0.55, xCenter = 80 + t * 130, sign = reflMode === 'fixed' ? -1 : 1;
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(wallX, 50); ctx.lineTo(wallX, h - 40); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let x = 30; x <= wallX; x += 2) {
+          const d1 = x - xCenter, d2 = x - (2 * wallX - xCenter);
+          const y = midY - (75 * Math.exp(-(d1 * d1) / 1400) + sign * 75 * Math.exp(-(d2 * d2) / 1400));
+          if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    if (document.getElementById('sim_refr').classList.contains('active')) {
+      const ang1 = parseFloat(document.getElementById('refr_ang').value);
+      const n1 = parseFloat(document.getElementById('refr_n1').value);
+      const n2 = parseFloat(document.getElementById('refr_n2').value);
+      document.getElementById('refr_ang_v').textContent = ang1 + '°';
+      document.getElementById('refr_n1_v').textContent = n1.toFixed(2);
+      document.getElementById('refr_n2_v').textContent = n2.toFixed(2);
+      const rad1 = (ang1 * Math.PI) / 180;
+      const sin2 = (n1 / n2) * Math.sin(rad1);
+      const isTIR = sin2 > 1;
+      document.getElementById('refr_tc_out').textContent = n1 > n2 ? ((Math.asin(n2 / n1) * 180) / Math.PI).toFixed(1) + '°' : 'None';
+      document.getElementById('refr_vr_out').textContent = (n1 / n2).toFixed(2);
+
+      const s = syncCanvas(document.getElementById('c_refr'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2, len = 155;
+        ctx.fillStyle = 'rgba(30, 58, 138, 0.35)'; ctx.fillRect(0, 0, w, cy);
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.25)'; ctx.fillRect(0, cy, w, cy);
+        ctx.strokeStyle = '#64748b'; ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, h - 20); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx - len * Math.sin(rad1), cy - len * Math.cos(rad1)); ctx.lineTo(cx, cy); ctx.stroke();
+        ctx.strokeStyle = isTIR ? '#fbbf24' : 'rgba(251, 191, 36, 0.45)';
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + len * Math.sin(rad1), cy - len * Math.cos(rad1)); ctx.stroke();
+        if (isTIR) {
+          document.getElementById('refr_t2_out').textContent = 'TIR';
+          document.getElementById('refr_reg_out').textContent = 'Total Internal Reflection';
+        } else {
+          const rad2 = Math.asin(sin2);
+          document.getElementById('refr_t2_out').textContent = ((rad2 * 180) / Math.PI).toFixed(1) + '°';
+          document.getElementById('refr_reg_out').textContent = 'Refraction';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + len * Math.sin(rad2), cy + len * Math.cos(rad2)); ctx.stroke();
+        }
+      }
+    }
+
+    if (document.getElementById('sim_inter').classList.contains('active')) {
+      const d = parseFloat(document.getElementById('int_d').value);
+      const lam = parseFloat(document.getElementById('int_l').value);
+      const ang = parseFloat(document.getElementById('int_p').value);
+      document.getElementById('int_d_v').textContent = d.toFixed(1) + ' cm';
+      document.getElementById('int_l_v').textContent = lam.toFixed(1) + ' cm';
+      document.getElementById('int_p_v').textContent = ang.toFixed(1) + '°';
+      const order = Math.abs(d * Math.sin((ang * Math.PI) / 180)) / lam;
+      document.getElementById('int_pd_out').textContent = order.toFixed(2) + ' λ';
+      const frac = order - Math.floor(order);
+      const isInt = frac < 0.12 || frac > 0.88;
+      const isHalf = Math.abs(frac - 0.5) < 0.12;
+      let st = 'Intermediate';
+      if (intPhase === 0) st = isInt ? 'Constructive' : (isHalf ? 'Destructive' : 'Intermediate');
+      else st = isInt ? 'Destructive' : (isHalf ? 'Constructive' : 'Intermediate');
+      document.getElementById('int_res_out').textContent = st;
+
+      const s = syncCanvas(document.getElementById('c_inter'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const s1x = w / 2 - d * 7, s2x = w / 2 + d * 7, sy = h - 45, rStep = lam * 14, off = (simTime * 25) % rStep;
+        for (let r = off; r < w; r += rStep) {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.beginPath(); ctx.arc(s1x, sy, r, Math.PI, 0); ctx.stroke();
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+          ctx.beginPath(); ctx.arc(s2x, sy, intPhase === 0 ? r : r + rStep / 2, Math.PI, 0); ctx.stroke();
+        }
+      }
+    }
+
+    if (document.getElementById('sim_diff').classList.contains('active')) {
+      const gap = parseFloat(document.getElementById('diff_w').value);
+      const lam = parseFloat(document.getElementById('diff_l').value);
+      document.getElementById('diff_w_v').textContent = gap.toFixed(1) + ' cm';
+      document.getElementById('diff_l_v').textContent = lam.toFixed(1) + ' cm';
+      const ratio = gap / lam;
+      document.getElementById('diff_rat_out').textContent = ratio.toFixed(2);
+      document.getElementById('diff_deg_out').textContent = ratio <= 1.2 ? 'Strong' : (ratio <= 2.5 ? 'Moderate' : 'Weak');
+
+      const s = syncCanvas(document.getElementById('c_diff'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const bx = w * 0.36, gPx = gap * 16, step = lam * 14, off = (simTime * 28) % step;
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(bx - 4, 0, 8, h / 2 - gPx / 2);
+        ctx.fillRect(bx - 4, h / 2 + gPx / 2, 8, h / 2 - gPx / 2);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        for (let x = off; x < bx; x += step) { ctx.beginPath(); ctx.moveTo(x, 15); ctx.lineTo(x, h - 15); ctx.stroke(); }
+        const sp = Math.min(Math.PI / 2, 0.95 / Math.max(0.6, ratio));
+        for (let r = off; r < w - bx; r += step) { ctx.beginPath(); ctx.arc(bx, h / 2, r, -sp, sp); ctx.stroke(); }
+      }
+    }
+
+    if (document.getElementById('sim_slit').classList.contains('active')) {
+      const lamNm = parseFloat(document.getElementById('slit_l').value);
+      const aMm = parseFloat(document.getElementById('slit_a').value);
+      const dM = parseFloat(document.getElementById('slit_d').value);
+      document.getElementById('slit_l_v').textContent = lamNm + ' nm';
+      document.getElementById('slit_a_v').textContent = aMm.toFixed(2) + ' mm';
+      document.getElementById('slit_d_v').textContent = dM.toFixed(2) + ' m';
+      const lam = lamNm * 1e-9, a = aMm * 1e-3, dyMm = ((lam * dM) / a) * 1000, dGrat = 1 / 500000;
+      const nMax = Math.floor(dGrat / lam);
+      document.getElementById('slit_nm_out').textContent = nMax;
+
+      const s = syncCanvas(document.getElementById('c_slit'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const col = wavelengthToColor(lamNm), midY = h / 2, sx = w - 65;
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx, 20, 14, h - 40);
+        if (slitMode === 'double') {
+          document.getElementById('slit_dy_out').textContent = dyMm.toFixed(2) + ' mm';
+          const pxSp = dyMm * 5.5;
+          for (let y = 25; y < h - 25; y += 2) {
+            ctx.fillStyle = col;
+            ctx.globalAlpha = Math.pow(Math.cos((Math.PI * (y - midY)) / pxSp), 2);
+            ctx.fillRect(sx, y, 14, 2);
+          }
+          ctx.globalAlpha = 1;
+        } else {
+          const t1 = Math.asin(Math.min(0.99, lam / dGrat));
+          document.getElementById('slit_dy_out').textContent = `θ₁ = ${(t1 * 180 / Math.PI).toFixed(1)}°`;
+          for (let n = -nMax; n <= nMax; n++) {
+            const sinT = (n * lam) / dGrat;
+            if (Math.abs(sinT) < 1) {
+              const yPos = midY - Math.tan(Math.asin(sinT)) * 180;
+              if (yPos > 25 && yPos < h - 25) {
+                ctx.fillStyle = col; ctx.fillRect(sx - 4, yPos - 3, 22, 6);
+                ctx.fillStyle = '#f8fafc'; ctx.font = '12px sans-serif'; ctx.fillText(`n=${n}`, sx - 38, yPos + 4);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (document.getElementById('sim_em').classList.contains('active')) {
+      const logF = parseFloat(document.getElementById('em_f').value);
+      const ang = parseFloat(document.getElementById('em_ang').value);
+      document.getElementById('em_f_v').textContent = `10^${logF} Hz`;
+      document.getElementById('em_ang_v').textContent = ang + '°';
+      const ratio = 0.5 * Math.pow(Math.cos((ang * Math.PI) / 180), 2);
+      document.getElementById('em_i_out').textContent = `${ratio.toFixed(3)} (${(ratio * 100).toFixed(1)}%)`;
+
+      const s = syncCanvas(document.getElementById('c_em'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const midY = h * 0.55, k = 0.03 + (logF - 7) * 0.004;
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let x = 30; x < w - 30; x += 3) {
+          const y = midY - 65 * Math.sin(k * x - simTime * 4);
+          if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.beginPath();
+        for (let x = 30; x < w - 30; x += 3) {
+          const val = 45 * Math.sin(k * x - simTime * 4);
+          if (x === 30) ctx.moveTo(x + val * 0.55, midY + val * 0.45); else ctx.lineTo(x + val * 0.55, midY + val * 0.45);
+        }
+        ctx.stroke();
+      }
+    }
+
+    if (document.getElementById('sim_echo').classList.contains('active')) {
+      const d = parseFloat(document.getElementById('echo_d').value);
+      const v = parseFloat(document.getElementById('echo_v').value);
+      const tEcho = (2 * d) / v;
+      document.getElementById('echo_d_v').textContent = d + ' m';
+      document.getElementById('echo_v_v').textContent = v + ' m/s';
+      document.getElementById('echo_t_out').textContent = tEcho.toFixed(3) + ' s';
+      document.getElementById('echo_div_out').textContent = (tEcho / 0.05).toFixed(2) + ' div';
+
+      const s = syncCanvas(document.getElementById('c_echo'));
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const seaTop = 55, bedY = seaTop + (d / 300) * (h - 90);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(45, seaTop - 16, 44, 16);
+        ctx.fillStyle = '#92400e'; ctx.fillRect(15, bedY, w * 0.44, 14);
+        const cyc = (simTime * 0.6) % 1;
+        const pY = cyc < 0.5 ? seaTop + cyc * 2 * (bedY - seaTop) : bedY - (cyc - 0.5) * 2 * (bedY - seaTop);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(67, pY, 16, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke();
+
+        const croX = w * 0.52, croW = w * 0.44, croY = h * 0.65;
+        ctx.strokeStyle = '#334155'; ctx.strokeRect(croX, 35, croW, h - 65);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(croX + 10, croY); ctx.lineTo(croX + 25, croY); ctx.lineTo(croX + 32, croY - 55); ctx.lineTo(croX + 40, croY);
+        const ePx = croX + 32 + Math.min(croW - 60, (tEcho / 1.8) * (croW - 60));
+        ctx.lineTo(ePx - 8, croY); ctx.lineTo(ePx, croY - 35); ctx.lineTo(ePx + 8, croY); ctx.lineTo(croX + croW - 10, croY);
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  applyLanguage();
+  requestAnimationFrame(renderFrame);
+</script>
+</body>
+</html>
